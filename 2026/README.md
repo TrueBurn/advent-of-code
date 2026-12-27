@@ -42,7 +42,7 @@ Total for all 12 days, taking the best of 20 runs per day, in Linux containers o
 - **This compares the solutions, not only the languages.** Every agent chose its own algorithms, and day 10 alone decides much of the total.
 - **Start-up counts.** TypeScript and C# need 0.05 to 0.07 s to start each program, which is 30 to 45% of their total.
 
-The spreadsheets take minutes instead of seconds: LibreOffice needs about 4 min 43 s to calculate the 21 solved parts (one run each).
+The spreadsheets take minutes instead of seconds: LibreOffice needs about 4 min 5 s to open, calculate and save the 21 solved parts (best of 3 runs per day). [`../2026-perf`](../2026-perf/README.md) has faster ones.
 
 ## The same work in every language
 
@@ -70,4 +70,4 @@ Put your input in `day-N/input.txt`. Advent of Code [asks people not to share th
 | Blood 0.0.23 | `blood run solution.blood` | `blood test`, from this folder |
 | Spreadsheet | open `workbook.xlsx` | none in this repository |
 
-Open `day-N/workbook.xlsx`, paste your input into cell A1 of the `Input` sheet as plain text, and read the `Answer` sheet. All the solving is done by the formulas on the other sheets, about 634,000 in total. The workbooks were tested in LibreOffice 26.2, not in Excel or Google Sheets, and some take a minute to calculate. The formulas cover the size of the input they were made for, so a longer one needs them extended. There is no workbook for day 12.
+Open `day-N/workbook.xlsx`, paste your input into cell A1 of the `Input` sheet as plain text, and read the `Answer` sheet. All the solving is done by the formulas on the other sheets, about 634,000 in total. The workbooks were tested in LibreOffice 26.2, not in Excel or Google Sheets, and some take a minute to calculate. Day 9 was changed afterwards, because one of its formulas was longer than the 8,192 characters Excel allows. The formulas cover the size of the input they were made for, so a longer one needs them extended. There is no workbook for day 12 here, but there is one in [`../2026-perf`](../2026-perf/README.md).

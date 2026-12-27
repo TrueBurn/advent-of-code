@@ -2,7 +2,7 @@
 
 What does speed cost once an AI agent has a correct solution? The agents in [`../2026`](../2026/README.md) were asked for correct answers, not fast ones. For this folder, one new agent per language (Claude Opus 5.6) got those solutions and one job: make each day run as fast as possible, in a loop of small measured experiments, and stop when a gain is no longer worth its extra code.
 
-An idea was kept if it cut a day's time by at least 10%, or saved time without adding lines. More than 20 extra lines had to buy at least 25%. Savings below 0.3 ms counted as noise. Each agent had about 40 minutes.
+An idea was kept if it cut a day's time by at least 10%, or saved time without adding lines. More than 20 extra lines had to buy at least 25%. Savings below 0.3 ms counted as noise. Each agent had about 40 minutes. The spreadsheets had [the same round](#the-spreadsheets) a little later.
 
 ## Results
 
@@ -58,10 +58,32 @@ Every time is the whole program: start, read the input, solve and print. It is t
 
 Build time doesn't count. For all 12 days it is about 8 s for Rust, 3 s for TypeScript and 1 s for Python. C# went from about 4 s to about 60 s, the price of compiling ahead of time. Blood uses the same command as before.
 
+## The spreadsheets
+
+One more agent did the same with the workbooks. "Run" here means that LibreOffice opens the workbook, calculates it and saves it, and the times are the best of 3 runs per day.
+
+| | Before | After |
+|---|---|---|
+| Days 1 to 11, without day 10 part 2 | 4 min 5 s | 57 s |
+| Formulas in those workbooks | 634,158 | 77,973 |
+| Day 12 | out of memory | 6 min 28 s (one run) |
+| Day 10 part 2 | not attempted | not attempted |
+
+In seconds, before → after:
+
+| Day 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 (part 1) | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 1.4 → 0.9 | 0.7 → 0.7 | 36 → 2.8 | 21 → 1.9 | 26 → 2.4 | 5.9 → 3.1 | 48 → 22 | 1.6 → 1.0 | 33 → 18 | 68 → 2.9 | 2.3 → 2.0 |
+
+- **Fewer, bigger formulas won.** One array formula for a whole column or step replaced thousands of single cells.
+- **It is still a spreadsheet.** The fast workbooks need more than 20 times as long as the original Python programs.
+- **The round took 41:48 (min:s)** of agent time, 24:48 of it waiting, with 105,627 output tokens (about as many as solving the puzzles), 224,083 new input tokens and 6,192,604 read from cache. It kept 13 of 18 ideas. After that the agent got extra time for the two gaps: 42 minutes and 35,688 output tokens later, day 12 worked.
+- **Two formulas were shortened afterwards**, in days 9 and 12, because they were longer than Excel allows.
+
 ## Is it still correct?
 
 - The examples from the puzzles still pass as tests, and every program prints the accepted answers.
-- On one altered input per day, all five languages give the same answers as each other.
+- On one altered input per day, all five languages give the same answers as each other. So do the workbooks.
 - Inputs that no puzzle would contain can behave differently from the originals. For example, the Python version of day 10 keeps searching if a region can't be solved, and some versions of days 10, 11 and 12 stop with an error on inputs beyond a checked limit.
 - C# solves day 7 with remainders of one large prime number, so a wrong answer is possible in theory but extremely unlikely.
 
@@ -74,3 +96,5 @@ Put your input in `day-N/input.txt`. Inputs are [not in this repository](../READ
 ```
 
 `run.sh` builds and runs one day. It needs the same tools as [`../2026`](../2026/README.md), plus `clang` for C# and `tsc` 7 (`npm install -g typescript @types/node`) for TypeScript. The tests run with the commands listed there. On Windows, the Python versions of days 3 and 10 don't work, because they start a second process the Linux way.
+
+The workbooks work as described in [`../2026`](../2026/README.md): open `day-N/workbook.xlsx`, paste your input into cell A1 of the `Input` sheet as plain text and read the `Answer` sheet. They use functions such as `FILTER` and `VSTACK`, so they need Excel 365 or a recent LibreOffice. They were tested in LibreOffice 26.2 only. Day 12 needs almost 4 GB of memory.

@@ -1,0 +1,23 @@
+day	idea	s before	s after	formulas before	formulas after	lines before	lines after	kept or reverted
+3	list the # cells and test pairs of them as one side of a square (one array formula per grid row) instead of one SUMPRODUCT per side vector	49.4	8.4	29753	143	19	20	kept
+1	count all IDs with one FREQUENCY array formula instead of two COUNTIF per line	1.8	1.2	4022	5	10	12	kept
+5	one array formula per button for the next values, and spread only from newly reached values inside one LET instead of 60 full FREQUENCY columns	38.8	4.8	111211	1163	31	30	kept
+10	collapse corridors into links by pointer doubling, prune dead ends, shortest paths on about 100 nodes; one fixed cost block per region instead of INDEX and LET in every assignment cell	127.2	7.4	44559	29031	43	65	kept
+4	whole-column array formulas for part 1; part 2 drops clashing lengths in 60 shrinking rounds and fully tests only the few survivors	35.0	2.3	259008	4361	26	26	kept
+9	skip a sheet when one more round changes nothing or no edge is unknown	34.3	23.7	19628	19632	65	69	kept
+7	linear solve only for names the part 1 lookups can't place (709 of them, so the matrix hardly shrinks)	53.3	42.6	16251	9748	40	35	kept
+7	first fill in every name from an instruction with one unknown left (places only 288 of 929 names, X not among them)	42.6	36.7	9748	9756	35	48	reverted
+7	fill in names with X as a symbol, linear solve as fallback (X is used only once, so the fallback still runs)	42.6	25.6	9748	9755	35	50	reverted
+7	drop equations with a name used only once, without filling in names first (728 names left)	42.6	41.8	9748	9748	35	36	reverted
+7	fill in names with one unknown left, then drop equations with a name used only once (598 names left)	42.6	21.1	9748	9753	35	51	kept
+7	invert the smaller equation-by-equation matrix and solve only for X	21.1	10.9	9753	9753	51	50	kept
+11	one array formula per program step instead of one formula per event	4.2	0.9	63338	2090	36	29	kept
+6	array formulas for edges, wires and neighbours, with an exact MATCH over the whole column	10.3	23.8	72071	9556	48	42	reverted
+8	one array formula per step back instead of one formula per letter and step	3.7	1.9	12206	128	20	20	kept
+6	array formulas for edges, wires and neighbours, with a binary MATCH in the sorted list	10.3	5.3	72071	9556	48	42	kept
+9	look up what a tile's edge total says in a 41-row table instead of ten matrix steps	23.7	35.6	19632	19633	69	70	reverted
+3	pair test as one part per Q plus one part per P, about half the matrix steps	8.4	6.9	143	143	20	20	kept
+-	end of the speed round
+12	gap: part 1 on the real input: list the reachable states once (22194 of 173040) and relax only those on every level	no result (first round: out of memory; not measured again)	445.5	72410	72381	82	81	kept
+12	gap: copy a chunk when nothing changed any more, shorter state lists (no time saved, memory 3845 to 3244 MB)	445.5	446.8	72381	72381	81	83	kept for memory only
+10	gap: part 2 as a search over joint robot positions: estimated only, nothing built	-	-	-	-	-	-	not attempted
