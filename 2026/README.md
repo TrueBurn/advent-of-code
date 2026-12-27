@@ -17,7 +17,7 @@ Day 12 part 2 has no puzzle, so there are 23 parts.
 | New input tokens | 134,393 | 141,196 | 151,557 | 161,418 | 188,426 | 1,131,240 |
 | Input tokens read from cache | 1,748,274 | 1,252,854 | 1,809,158 | 1,702,163 | 3,122,444 | 4,480,439 |
 | Model calls | 17 | 12 | 17 | 14 | 23 | 32 |
-| Code lines, without tests | about 550 | about 630 | about 710 | about 910 | about 900 | about 440 |
+| Code lines, without tests | about 550 | about 630 | about 710 | about 910 | about 900 | 634,000 formulas |
 
 Read these with care:
 
@@ -56,7 +56,7 @@ To compare the languages themselves, `benchmark/` runs four identical tasks in e
 
 ## Running
 
-Put your input in `day-N/input.txt`. It is ignored by Git, because Advent of Code asks for inputs to stay out of public repositories. Then, from `day-N`:
+Put your input in `day-N/input.txt`. Git ignores that file. Then, from `day-N`:
 
 | Language | Solve | Test |
 |---|---|---|
@@ -65,13 +65,6 @@ Put your input in `day-N/input.txt`. It is ignored by Git, because Advent of Cod
 | TypeScript (Node 24) | `node solution.ts` | `node --test` |
 | Rust | `rustc --edition 2024 -O solution.rs && ./solution` | `rustc --edition 2024 --test -o tests solution.rs && ./tests` |
 | Blood 0.0.23 | `blood run solution.blood` | `blood test`, from this folder |
-| Spreadsheet | see below | none in this repository |
+| Spreadsheet | open `solution.xlsx` | none in this repository |
 
-`workbook.py` contains no solving code: it writes the input and the formulas into an `.xlsx` file, and the spreadsheet program does the calculation. It needs `openpyxl`. LibreOffice 26.2 calculates the result:
-
-```bash
-python workbook.py input.txt solution.xlsx
-soffice --headless --convert-to xlsx --outdir calculated solution.xlsx
-```
-
-The answers are on the `Answer` sheet. The formulas were not tried in Excel or Google Sheets.
+The spreadsheets are being replaced by versions without puzzle input.
