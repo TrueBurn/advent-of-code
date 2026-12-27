@@ -1,0 +1,26 @@
+day	idea	ms before	ms after	lines before	lines after	kept or reverted
+0	static link: build --emit ir, then clang -static (program that does nothing)	0.57	0.42	6	6	reverted
+10	pair tables instead of triples, own dense A* for two robots	1083.49	20.63	200	210	kept
+10	pair tables: keep the two places in the queue, no divisions	20.63	13.69	210	218	kept
+10	join robots in pairs to one maze, one A* on states packed in 64 bits	13.69	26.09	218	195	kept (with next line)
+10	table instead of Set for closed states when they fit	26.09	13.49	195	200	kept
+12	sources 3 of 4 with symmetry, neighbor table, check side openings only when connections change	30.94	10.42	155	177	kept
+10	areas in parallel with PoolTasks	12.25	12.11	200	201	reverted
+3	one pass over forward pairs, turned positions, padded flat map, both parts at once	16.06	3.56	53	63	kept
+3	stop at the last row that can hold a corner	2.44	2.06	63	66	kept
+3	overflow(wrap) on the function (measured with the previous idea against the version before both: ratio 0.804, was 0.844 without it)	3.10	2.49	63	67	reverted
+7	sparse equations, grouped by first column	15.66	2.66	101	118	kept
+9	part 2 continues from the settled board of part 1	8.86	6.39	148	147	kept
+9	options as bytes	6.61	5.61	147	147	kept
+9	rule table instead of branches, no divisions in the print time	6.78	5.27	147	155	kept
+5	append and digit swap with arithmetic instead of strings	4.42	3.24	73	82	kept
+6	vectors by light ID instead of maps, one layout for both parts	4.62	1.88	97	97	kept
+12	close dead-end doors once, so spreads only follow paths between openings	10.34	5.72	177	202	kept
+12	queue only the doors entered through	4.69	4.62	202	200	kept (fewer lines)
+10	one bit per closed state instead of one byte	13.98	10.74	200	200	kept
+10	slices for the four moves of a robot	10.49	10.22	200	202	reverted
+10	areas in parallel, second try after the A* got faster	10.09	9.77	202	203	reverted
+5	table instead of Set for the numbers seen in part 2	3.55	1.99	82	86	kept
+7	split the text once for both names	3.45	3.08	118	122	kept (150 rounds; 50 rounds gave 3.31 to 2.98)
+all	build with --opt 3 (day 12 shown; day 9 4.80 to 4.89, day 3 2.34 to 2.60, day 10 12.01 to 12.00)	4.73	4.52	200	200	reverted
+10	correctness: assert that a packed state fits in 64 bits (see final bench)	10.63	12.10	200	201	kept

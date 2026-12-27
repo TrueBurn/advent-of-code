@@ -1,0 +1,71 @@
+day	idea	ms before	ms after	lines before	lines after	kept or reverted
+1	precompile to CommonJS with tsc in build.sh (noisy PC)	93.11	43.94	19	19	kept
+2	precompile to CommonJS with tsc in build.sh (noisy PC)	82.50	31.23	30	30	kept
+3	precompile to CommonJS with tsc in build.sh (noisy PC)	587.86	376.11	21	21	kept
+4	precompile to CommonJS with tsc in build.sh (noisy PC)	146.88	80.78	23	23	kept
+5	precompile to CommonJS with tsc in build.sh (noisy PC)	161.03	95.36	28	28	kept
+6	precompile to CommonJS with tsc in build.sh (noisy PC)	143.65	78.30	60	60	kept
+7	precompile to CommonJS with tsc in build.sh (noisy PC)	155.02	89.24	62	62	kept
+8	precompile to CommonJS with tsc in build.sh (noisy PC)	130.63	48.71	22	22	kept
+9	precompile to CommonJS with tsc in build.sh (noisy PC)	244.58	165.34	138	138	kept
+10	precompile to CommonJS with tsc in build.sh (noisy PC)	869.87	970.08	137	137	kept
+12	precompile to CommonJS with tsc in build.sh (noisy PC)	871.93	796.84	114	114	kept
+1	split on newline instead of a regex, one writeFileSync instead of two console.log calls	55.02	43.46	19	18	kept
+2	one writeFileSync instead of two console.log calls	43.54	34.54	30	29	kept
+4	check only the known colors, in typed arrays; one writeFileSync	52.82	36.32	23	27	kept
+5	read each button once into a function, one pass with a seen set; one writeFileSync	78.30	54.23	28	41	kept
+8	one writeFileSync instead of two console.log calls	30.59	25.84	22	21	kept
+3	typed-array grid with padding, pairs only once, one writeFileSync	381.59	43.29	21	32	kept
+9	undo trail instead of copying the board per attempt, option table per tile kind, one writeFileSync	106.76	62.46	138	170	kept
+11	plain numbers instead of bigint (with a range check), no sort: the two halves never overlap	250.93	46.78	59	69	kept
+12	steps as a 4x4 array per room, queue instead of a heap, only doors in the middle (checked)	590.73	80.46	114	97	kept
+10	typed arrays, joint position as one number, tables for disjoint robot groups	892.45	157.99	137	155	kept
+10	part 2: move the expansion into its own function for the optimizer	115.65	127.99	155	157	reverted
+5	octal with a digit loop instead of toString(8)	55.67	60.14	41	46	reverted
+6	arrays by light number instead of Map and Set, digits read by hand, one layout for both parts	76.13	48.15	60	72	kept
+7	part 2: join locations a fixed offset apart first, which shrinks the matrix	69.99	51.33	62	95	kept
+1	V8 start-up snapshot (node --snapshot-blob) instead of a script	76.09	91.77	18	18	reverted
+8	process.exit() at the end to skip the clean-up	29.19	30.67	21	22	reverted
+8	node --single-threaded	29.19	29.27	21	21	reverted
+8	node --min-semi-space-size=16	29.19	33.53	21	21	reverted
+8	node flags that switch off WebSocket, navigator and SQLite	29.19	34.38	21	21	reverted
+10	node --min-semi-space-size=16 against garbage collection	112.69	107.34	155	155	reverted
+12	check: skip closed doors before walking from them	61.02	66.69	97	99	reverted
+5	plain array for the seen set, sum on the way	49.15	45.67	41	41	kept
+9	direct loops to print and to add up the board	72.22	71.84	170	175	reverted
+10	keep only the position in the buckets: steps = bound - estimate	121.23	105.61	155	155	kept
+10	search loop of its own for two robot groups (too many lines for the gain)	105.61	88.93	155	180	reverted
+5	node --always-sparkplug	43.32	46.45	41	41	reverted
+7	node --always-sparkplug	49.31	46.64	95	95	reverted
+9	node --always-sparkplug	65.94	64.34	170	170	reverted
+3	node --always-sparkplug	35.98	36.35	32	32	reverted
+3	node --no-lazy-feedback-allocation	35.98	38.58	32	32	reverted
+3	node --single-threaded-gc	35.98	34.47	32	32	reverted
+5	node --no-lazy-feedback-allocation	70.03	70.79	41	41	reverted
+5	node --single-threaded-gc	70.03	78.20	41	41	reverted
+7	node --no-lazy-feedback-allocation	71.34	60.11	95	95	reverted
+7	node --single-threaded-gc	71.34	68.69	95	95	reverted
+9	node --no-lazy-feedback-allocation	84.66	85.41	170	170	reverted
+9	node --single-threaded-gc	84.66	81.79	170	170	reverted
+10	node --always-sparkplug	128.58	137.64	155	155	reverted
+10	node --no-lazy-feedback-allocation	128.58	125.95	155	155	reverted
+10	node --single-threaded-gc	128.58	126.31	155	155	reverted
+11	node --always-sparkplug	49.51	49.44	69	69	reverted
+11	node --no-lazy-feedback-allocation	49.51	49.23	69	69	reverted
+11	node --single-threaded-gc	49.51	50.66	69	69	reverted
+12	node --always-sparkplug	53.83	58.08	97	97	reverted
+12	node --no-lazy-feedback-allocation	53.83	63.43	97	97	reverted
+12	node --single-threaded-gc	53.83	56.39	97	97	reverted
+1	node --jitless	35.97	39.26	18	18	reverted
+1	node --single-threaded	35.97	38.65	18	18	reverted
+1	node --v8-pool-size=0	35.97	41.20	18	18	reverted
+1	node --openssl-config=/dev/null	35.97	44.15	18	18	reverted
+1	node --openssl-shared-config	35.97	42.90	18	18	reverted
+1	node --no-verify-snapshot-checksum	35.97	38.25	18	18	reverted
+1	node --no-addons --no-global-search-paths	35.97	38.45	18	18	reverted
+1	node --disable-sigusr1	35.97	36.22	18	18	reverted
+1	node --no-opt	35.97	42.16	18	18	reverted
+1	node --max-lazy	35.97	42.24	18	18	reverted
+1	node switching off WebSocket, navigator, SQLite, web storage	35.97	34.25	18	18	reverted
+1	node --no-experimental-require-module --no-experimental-detect-module --no-strip-types	35.97	38.09	18	18	reverted
+10	tables up to 17000 instead of 30000 positions	112.69	107.27	155	155	reverted

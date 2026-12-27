@@ -1,0 +1,47 @@
+namespace aoc.day8
+
+/// The letter at 1-based `position` of the extended string, found by walking back to the seed.
+fn letter(seed: str, position: u64) -> u8 {
+    let at = position
+    while at > seed.len() {
+        // Step n appends n letters after the seed and the n(n-1)/2 letters of earlier steps.
+        let past = at - seed.len()
+        let lo: u64 = 1
+        let hi: u64 = 4000000000
+        while lo < hi {
+            let mid = (lo + hi) / 2
+            if mid * (mid + 1) / 2 >= past { hi = mid } else { lo = mid + 1 }
+        }
+        let k = past - lo * (lo - 1) / 2
+        at = 2 * lo - k
+    }
+    seed.byte(at - 1)
+}
+
+fn password(text: str, skip: u64) -> str fails { std.Malformed, std.Overflow } {
+    let values = [line.split(": ")[1].clone() for line in text.trim().lines()]
+    let start = std.num.parse_u64(values[1])? + skip
+    let length = std.num.parse_u64(values[2])?
+    std.text.from_utf8([letter(values[0], p) for p in start..start + length])?
+}
+
+pub fn part1(text: str) -> str fails { std.Malformed, std.Overflow } { password(text, 0)? }
+
+pub fn part2(text: str) -> str fails { std.Malformed, std.Overflow } { password(text, 100000000000000)? }
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)?}\nPart 2: ${part2(text)?}\n")?
+    }
+}
+
+test "day8 part1 example" {
+    assert part1("Seed: abcde\nPassword start: 60\nPassword length: 8\n")? == "dceacbed"
+    let whole = "abcdeacbedccaedebcaecdebcaaccdebcdeaccdebbedeaccdeacbedeaccdceacbedeacc"
+    assert part1("Seed: abcde\nPassword start: 1\nPassword length: 71\n")? == whole
+}
+
+test "day8 part2 example" {
+    assert part2("Seed: abcde\nPassword start: 60\nPassword length: 8\n")? == "edebcaac"
+}

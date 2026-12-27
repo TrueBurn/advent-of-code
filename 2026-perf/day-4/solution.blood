@@ -1,0 +1,54 @@
+namespace aoc.day4
+
+/// Whether repeating some `period` instructions can print every legible color.
+fn repeats(barcode: [u8], period: u64) -> bool {
+    for start in 0..period {
+        let color: u8 = '?'
+        let i = start
+        while i < barcode.len() {
+            let c = barcode[i]
+            if c != '?' {
+                if color != '?' && color != c { return false }
+                color = c
+            }
+            i = i + period
+        }
+    }
+    true
+}
+
+fn cost(barcode: [u8]) -> u64 {
+    let period: u64 = 1
+    while !repeats(barcode, period) { period = period + 1 }
+    period
+}
+
+pub fn part1(text: str) -> u64 {
+    let total: u64 = 0
+    for line in text.trim().lines() { total = total + cost(line) }
+    total
+}
+
+pub fn part2(text: str) -> u64 { cost(text.replace("\n", "")) }
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)}\nPart 2: ${part2(text)}\n")?
+    }
+}
+
+test "day4 part1 example" {
+    assert part1("rgbrgbrgbr") == 3
+    assert part1("?rv") == 2
+    assert part1("o??v???y") == 5
+    assert part1("??bg?v??") == 4
+    assert part1("??b?????") == 1
+    assert part1("???") == 1
+    assert part1("rgbrgbrgbr\n?rv\no??v???y\n??bg?v??\n??b?????\n???\n") == 16
+}
+
+test "day4 part2 example" {
+    let text = "rro??\n?g\n?g???\n??r?????\n??g?\n??\nyy?v?o\n???v\nb?g??\n?y??v?or\n????r?o\n??\n?????\n?r??v?r\n"
+    assert part2(text) == 16
+}

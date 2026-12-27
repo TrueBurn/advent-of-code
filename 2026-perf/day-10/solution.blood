@@ -1,0 +1,252 @@
+namespace aoc.day10
+
+const FAR: u64 = 1000000000
+
+/// Steps from `start` to every tile of the region, or FAR.
+fn distances(tiles: [u8], width: u64, start: u64) -> Vec<u64> {
+    let dist = Vec.filled(tiles.len(), FAR)
+    dist[start] = 0
+    let queue: Vec<u64> = [start]
+    let head: u64 = 0
+    while head < queue.len() {
+        let at = queue[head]
+        head = head + 1
+        // The crystal border keeps these inside the region.
+        for next in [at - width, at + 1, at + width, at - 1] {
+            if tiles[next] != '#' && dist[next] == FAR {
+                dist[next] = dist[at] + 1
+                queue.push(next)
+            }
+        }
+    }
+    dist
+}
+
+/// Robots are interchangeable, so one blocking another only swaps their goals: the answer is the
+/// cheapest assignment of robots to shelters.
+fn fewest(area: str) -> u64 {
+    let lines = area.trim().lines()
+    let width = lines[0].len()
+    let tiles = std.bytes.of_str(std.text.join(lines, ""))
+    let shelters = [i for i in 0..tiles.len() if tiles[i] == 'S']
+    let full = 1u64 << shelters.len()
+    // best[used] is the least cost for the robots so far to fill exactly the shelters in `used`.
+    let best = Vec.filled(full, FAR)
+    best[0] = 0
+    for robot in 0..tiles.len() {
+        if tiles[robot] != '@' { continue }
+        let dist = distances(tiles, width, robot)
+        let after = Vec.filled(full, FAR)
+        for used in 0..full {
+            if best[used] == FAR { continue }
+            for s in 0..shelters.len() {
+                let bit = 1u64 << s
+                if used & bit == 0 {
+                    after[used | bit] = std.num.min(after[used | bit], best[used] + dist[shelters[s]])
+                }
+            }
+        }
+        best = move after
+    }
+    let least = FAR
+    for cost in best { least = std.num.min(least, cost) }
+    least
+}
+
+pub fn part1(text: str) -> u64 {
+    let product: u64 = 1
+    for area in text.trim().split("\n\n") { product = product * fewest(area) }
+    product
+}
+
+/// The places one robot can reach, numbered with its start as 0. Place p moves to
+/// steps[p * 4 + direction].
+@derive(Eq) struct Maze { steps: Vec<u64>, safe: Vec<bool> }
+
+fn explore(tiles: [u8], width: u64, robot: u64) -> Maze {
+    let dist = distances(tiles, width, robot)
+    let places: Vec<u64> = [robot]
+    for i in 0..tiles.len() {
+        if dist[i] != FAR && i != robot {
+            // Every robot has a maze to itself, so robots never block each other.
+            assert tiles[i] != '@'
+            places.push(i)
+        }
+    }
+    let place_of = Vec.filled(tiles.len(), 0u64)
+    for p in 0..places.len() { place_of[places[p]] = p }
+    let steps: Vec<u64> = []
+    for at in places {
+        for next in [at - width, at + 1, at + width, at - 1] {
+            steps.push(place_of[if tiles[next] == '#' { at } else { next }])
+        }
+    }
+    Maze { steps, safe: [tiles[i] == 'S' for i in places] }
+}
+
+/// Two robots seen as one, whose places are the pairs of theirs.
+fn join(a: Maze, b: Maze) -> Maze {
+    let size = a.safe.len()
+    let steps: Vec<u64> = []
+    let safe: Vec<bool> = []
+    for q in 0..b.safe.len() {
+        for p in 0..size {
+            safe.push(a.safe[p] && b.safe[q])
+            for d in 0u64..4 { steps.push(a.steps[p * 4 + d] + size * b.steps[q * 4 + d]) }
+        }
+    }
+    Maze { steps, safe }
+}
+
+/// The fewest broadcasts that make one robot safe from each place, found by searching back.
+fn needs(maze: Maze) -> Vec<u64> {
+    // The moves that lead to a place form a chain: last[place], before[last[place]], ...
+    let last = Vec.filled(maze.safe.len(), FAR)
+    let before: Vec<u64> = []
+    for move_ in 0..maze.steps.len() {
+        before.push(last[maze.steps[move_]])
+        last[maze.steps[move_]] = move_
+    }
+    let queue = [p for p in 0..maze.safe.len() if maze.safe[p]]
+    let need = Vec.filled(maze.safe.len(), FAR)
+    for p in queue { need[p] = 0 }
+    let head: u64 = 0
+    while head < queue.len() {
+        let at = queue[head]
+        head = head + 1
+        let from = last[at]
+        while from != FAR {
+            if need[from / 4] == FAR {
+                need[from / 4] = need[at] + 1
+                queue.push(from / 4)
+            }
+            from = before[from]
+        }
+    }
+    need
+}
+
+/// A* over all robots at once. Making everyone safe takes at least as long as making any one
+/// of them safe, and that can be looked up.
+fn fewest_broadcasts(area: str) -> u64 {
+    let lines = area.trim().lines()
+    let width = lines[0].len()
+    let tiles = std.bytes.of_str(std.text.join(lines, ""))
+    let mazes: Vec<Maze> = []
+    for i in 0..tiles.len() {
+        if tiles[i] != '@' { continue }
+        let maze = explore(tiles, width, i)
+        // Robots in identical mazes always move alike, so one of them stands for all.
+        if !mazes.contains(maze) { mazes.push(move maze) }
+    }
+    if mazes.len() > 3 {
+        // Two robots together give a much better idea of how far there is to go.
+        let odd: Vec<Maze> = if mazes.len() % 2 == 1 { [mazes.pop() ?? Maze { steps: [], safe: [] }] } else { [] }
+        for m in 0..mazes.len() / 2 { odd.push(join(mazes[m * 2], mazes[m * 2 + 1])) }
+        mazes = move odd
+    }
+    let count = mazes.len()
+    let tables = [needs(maze) for maze in mazes]
+    // A state holds the place of every robot in its own few bits.
+    let shifts: Vec<u64> = [0]
+    let masks: Vec<u64> = []
+    for maze in mazes {
+        let bits: u64 = 0
+        while 1u64 << bits < maze.safe.len() { bits = bits + 1 }
+        masks.push((1u64 << bits) - 1)
+        shifts.push(shifts[shifts.len() - 1] + bits)
+    }
+    assert shifts[count] <= 64
+    // moves and after hold what each of the four directions does to the state and to the need.
+    let moves = [[mazes[m].steps[e] << shifts[m] for e in 0..mazes[m].steps.len()] for m in 0..count]
+    let after = [[tables[m][step] for step in mazes[m].steps] for m in 0..count]
+    // A table is the faster set, as long as the states fit in it.
+    let small = shifts[count] < 24
+    let closed_bits = Vec.filled(if small { (1u64 << shifts[count]) / 64 + 1 } else { 0 }, 0u64)
+    let closed = Set.new<u64>()
+    // open[f] holds the states that need at least f broadcasts in total.
+    let open: Vec<Vec<u64>> = []
+    let f: u64 = 0
+    for need in tables { f = std.num.max(f, need[0]) }
+    while open.len() <= f { open.push([]) }
+    open[f].push(0)
+    while f < open.len() {
+        if open[f].is_empty() {
+            f = f + 1
+            continue
+        }
+        let at = open[f].pop() ?? 0
+        if small {
+            if closed_bits[at / 64] >> at % 64 & 1 == 1 { continue }
+            closed_bits[at / 64] = closed_bits[at / 64] | 1u64 << at % 64
+        } else if !closed.insert(at) { continue }
+        let need: u64 = 0
+        let next: [u64; 4] = [0, 0, 0, 0]
+        let next_need: [u64; 4] = [0, 0, 0, 0]
+        for m in 0..count {
+            let place = at >> shifts[m] & masks[m]
+            need = std.num.max(need, tables[m][place])
+            for d in 0u64..4 {
+                next[d] = next[d] + moves[m][place * 4 + d]
+                next_need[d] = std.num.max(next_need[d], after[m][place * 4 + d])
+            }
+        }
+        if need == 0 { return f }
+        for d in 0u64..4 {
+            if next_need[d] == FAR || (if small { closed_bits[next[d] / 64] >> next[d] % 64 & 1 == 1 } else { closed.contains(next[d]) }) { continue }
+            let total = f - need + 1 + next_need[d]
+            while open.len() <= total { open.push([]) }
+            open[total].push(next[d])
+        }
+    }
+    FAR
+}
+
+pub fn part2(text: str) -> u64 {
+    let product: u64 = 1
+    for area in text.trim().split("\n\n") { product = product * fewest_broadcasts(area) }
+    product
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)}\nPart 2: ${part2(text)}\n")?
+    }
+}
+
+test "day10 example" {
+    let first = r#"###################
+#@#...#@....#@....#
+#.#.#.#.###.#.#####
+#...#.#.#.#.#.#...#
+#.#####.#.#.#.#.#.#
+#....S#...#S#...#S#
+###################
+"#
+    let second = r#"#########################
+#@..#.#@....#@..#.#@....#
+#.###.#.#####.#.#.#####.#
+#.....#.#...#.#.#.#.#...#
+#####.#.#.###.###.#.#.###
+#....S#....S#....S#....S#
+#########################
+"#
+    let third = r#"#########################
+#@..#...#@....#.#@......#
+#.#.#.#.#.#####.#.#.#####
+#.#...#.#.#.....#.#.....#
+#.#######.#.###.#.#####.#
+#...#...#.#...#.#.#...#.#
+#.#.#.###.###.#.#.###.#.#
+#.#....S#.....#S#...#..S#
+#########################
+"#
+    assert fewest(first) == 28
+    assert fewest(second) == 36
+    assert fewest(third) == 48
+    assert fewest_broadcasts(first) == 21
+    assert fewest_broadcasts(second) == 16
+    assert fewest_broadcasts(third) == 34
+    assert part1("$first\n$second\n$third") == 48384
+}

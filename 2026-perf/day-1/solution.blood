@@ -1,0 +1,38 @@
+namespace aoc.day1
+
+/// Every ID with its number of appearances, rarest first.
+fn by_count(text: str) -> Vec<(u64, u64)> fails { std.Malformed, std.Overflow } {
+    let counts = Map.new<u64, u64>()
+    for line in text.trim().lines() {
+        let id = std.num.parse_u64(line)?
+        let seen = counts.lookup(id) ?? 0
+        counts.insert(id, seen + 1)
+    }
+    let ids = counts.entries()
+    ids.sort_by { a, b => a.1.cmp(b.1) }
+    ids
+}
+
+pub fn part1(text: str) -> u64 fails { std.Malformed, std.Overflow } {
+    let ids = by_count(text)?
+    let n = ids.len()
+    ids[n - 1].0 * ids[n - 2].0 * ids[n - 3].0
+}
+
+pub fn part2(text: str) -> u64 fails { std.Malformed, std.Overflow } {
+    let ids = by_count(text)?
+    ids[0].0 * ids[1].0 * ids[2].0
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)?}\nPart 2: ${part2(text)?}\n")?
+    }
+}
+
+test "day1 example" {
+    let text = "57\n57\n55\n57\n76\n78\n57\n45\n43\n78\n43\n76\n43\n78\n57\n45\n57\n76\n43\n43\n76\n"
+    assert part1(text)? == 186276
+    assert part2(text)? == 193050
+}

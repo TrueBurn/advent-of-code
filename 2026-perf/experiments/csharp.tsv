@@ -1,0 +1,59 @@
+day	idea	ms before	ms after	lines before	lines after	kept or reverted
+1	compile ahead of time to a native program (dotnet publish)	79.58	4.58	20	20	kept
+2	compile ahead of time to a native program (dotnet publish)	96.54	2.99	44	44	kept
+3	compile ahead of time to a native program (dotnet publish)	146.30	16.22	57	57	kept
+4	compile ahead of time to a native program (dotnet publish)	136.86	10.76	34	34	kept
+5	compile ahead of time to a native program (dotnet publish)	155.47	33.09	50	50	kept
+6	compile ahead of time to a native program (dotnet publish)	191.47	14.39	76	76	kept
+7	compile ahead of time to a native program (dotnet publish)	342.17	54.11	66	66	kept
+8	compile ahead of time to a native program (dotnet publish)	107.30	6.11	39	39	kept
+9	compile ahead of time to a native program (dotnet publish)	406.80	86.47	176	176	kept
+10	compile ahead of time to a native program (dotnet publish)	714.62	204.03	107	107	kept
+11	compile ahead of time to a native program (dotnet publish)	151.91	14.07	72	72	kept
+12	compile ahead of time to a native program (dotnet publish)	900.98	235.55	129	129	kept
+1	only InvariantGlobalization (no culture data)	5.61	2.72	20	20	kept, as part of the next flag set
+1	InvariantGlobalization + OptimizationPreference=Speed	4.48	2.11	20	20	kept, as part of the next flag set
+1	also drop resource strings, stack traces and event source	4.33	2.23	20	20	reverted: not better than without
+1	static linking, no culture data, optimize for speed	4.93	2.14	20	20	kept
+2	static linking, no culture data, optimize for speed	3.08	2.72	44	44	kept
+3	static linking, no culture data, optimize for speed	13.87	9.93	57	57	kept
+4	static linking, no culture data, optimize for speed	9.72	9.91	34	34	kept: same build for all days
+5	static linking, no culture data, optimize for speed	29.91	28.39	50	50	kept
+6	static linking, no culture data, optimize for speed	13.92	9.06	76	76	kept
+7	static linking, no culture data, optimize for speed	24.93	20.10	66	66	kept
+8	static linking, no culture data, optimize for speed	4.50	1.96	39	39	kept
+9	static linking, no culture data, optimize for speed	49.61	48.04	176	176	kept
+10	static linking, no culture data, optimize for speed	137.61	153.07	107	107	kept: same build for all days
+11	static linking, no culture data, optimize for speed	13.56	11.47	72	72	kept
+12	static linking, no culture data, optimize for speed	230.02	184.32	129	129	kept
+empty program	ConcurrentGarbageCollection=false	1.54	1.55	1	1	reverted
+empty program	PositionIndependentExecutable=false without static linking	1.55	1.49	1	1	reverted: replaced by static linking
+empty program	StaticExecutable=true + PositionIndependentExecutable=false	1.78	1.32	1	1	kept
+empty program	StaticExecutable=true as a position independent program			1	1	reverted: the linker fails
+12	arrays and a queue instead of dictionaries and Dijkstra; check isolation once per connection pattern	181.93	27.75	129	140	kept
+12	neighbour table and skipping dead ends	33.52	14.97	140	161	kept
+12	rooms on two threads	14.09	10.92	161	161	kept
+5	numbers in a long and precomputed buttons instead of BigInteger and strings	30.71	5.35	50	96	kept
+5	replace digits through a character span instead of divisions	6.12	2.95	96	94	kept
+10	flat arrays, three stacks instead of a priority queue, bit set for small areas	201.18	125.92	107	110	kept
+10	tile indexes of waiting positions in one shared list	154.46	86.69	110	114	kept
+10	regions on two threads	48.71	32.03	114	114	kept
+3	tree columns per row, only pairs that stay on the map	20.00	5.21	57	60	kept
+3	stop a row at the first column that is too far right	6.03	5.40	60	61	kept
+4	first compare colors one period apart	12.33	4.82	34	36	kept
+11	long instead of BigInteger, sorted list instead of SortedDictionary	20.13	6.10	72	74	kept
+11	sort by position only	6.12	5.75	74	74	kept
+9	lookup table for the fitting shapes, totals in plain loops, no lists per tile	102.28	26.54	176	182	kept
+9	one solver for both parts, no tile waiting twice	18.38	11.30	182	195	kept
+9	render in a plain loop	16.03	14.74	195	199	reverted
+7	array rows modulo a prime instead of dictionaries of BigInteger	49.51	36.16	66	82	kept
+7	follow equations with one open location first	31.40	23.27	82	92	kept
+7	when stuck, take the equation with the fewest open locations	20.79	24.82	92	95	reverted
+7	find non-zero columns with a vectorized search instead of LINQ	17.26	5.70	92	98	kept
+7	fewest open locations again, on top of the vectorized search	4.69	7.12	98	101	reverted
+6	arrays by light ID instead of dictionaries and sets	20.46	6.19	76	79	kept
+6	read the wires once for both parts	6.15	4.64	79	77	kept
+10	lower bound from what each pair of robots needs together	144.65	52.54	114	141	kept
+10	without static linking	124.83	123.06	114	114	reverted: static linking does not slow it down
+10	without static linking and with the default optimization preference	90.96	95.21	114	114	reverted
+10	hand out the regions one at a time to the two threads	41.34	39.98	141	142	reverted

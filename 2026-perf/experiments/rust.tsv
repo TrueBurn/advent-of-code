@@ -1,0 +1,33 @@
+day	idea	ms before	ms after	lines before	lines after	kept or reverted
+all	link the C library statically (crt-static), measured on day 1	1.01	0.70	27	27	kept
+all	panic=abort, 1 codegen unit, static relocation, fat LTO, strip on top of crt-static (day 1, 1000 rounds)	0.55	0.55	27	27	reverted
+10	smaller lower-bound tables, packed positions, fixed-size predecessor lists, cheap hash and closed set	1442.94	44.72	179	170	kept
+10	closed set as a bitmap when all robots together have at most 24 position bits, else a plain HashSet	26.96	21.33	170	159	kept
+10	buckets hold only the state, u16 moves, skip expanded states before pushing	20.90	16.06	159	163	kept
+10	lower-bound tables for pairs of robots instead of threes	16.48	14.31	163	162	kept
+10	one thread per region	13.87	10.06	162	165	kept
+12	queue instead of Dijkstra, rooms and doors in arrays instead of hash maps, padded grid	55.46	4.79	99	122	kept
+12	check side doors only when the connections changed	5.36	4.51	122	125	kept
+12	close dead ends before walking	5.62	3.06	125	138	kept
+7	sparse elimination, least used locations first	30.19	2.41	95	124	kept
+11	backward ranges as two ascending lists, so that the sort only merges	10.37	5.98	92	94	kept
+11	forward pass with the number of starting values per value as a step function	7.00	0.87	94	95	kept
+5	arithmetic on parsed buttons instead of strings, array of seen values	11.49	2.98	62	101	kept
+5	one-digit replacement and octal by recursion on the last digit, only constant divisions	1.93	1.21	101	90	kept
+3	each pair of trees once, flat padded map	6.12	4.24	67	70	kept
+3	extra padding above so that the unpredictable column test comes second	3.54	4.31	70	71	reverted
+3	bitmaps of columns and rows, 64 corners tested at once	4.14	2.20	70	83	kept
+9	flat board, sides as bitmasks, work list and union-find kept between rounds	7.89	3.60	204	192	kept
+9	part 2 goes on with the board of part 1	3.81	2.54	192	192	kept
+10	look up all four moves of a robot at once	9.75	8.63	165	169	kept
+10	unchecked indexing in the search (in-process)	6.57	6.83	169	169	reverted
+10	preallocated buckets (in-process)	6.57	6.87	169	169	reverted
+10	tiles numbered depth first so that neighbors share bitmap words (in-process)	6.57	6.60	169	169	reverted
+6	neighbor lists in arrays by light number, grid laid out once for both parts	3.62	0.88	84	90	kept
+12	precomputed offsets to the next entry	3.13	3.35	138	139	reverted
+7	one elimination for both parts, holding both wanted locations back	1.62	1.21	124	127	kept
+9	shape lookup table and a work list without duplicates (200 rounds)	2.33	2.19	192	195	reverted
+all	1 codegen unit and panic=abort, sum over days 3 7 9 10 12	22.13	20.94	709	709	reverted
+all	target-cpu=x86-64-v3 on top, sum over days 3 7 9 10 12	20.78	19.62	709	709	reverted
+10	lower bound from the moves needed per direction instead of tables (more states, slower)	11.90	16.04	169	161	reverted
+12	side door check in a thread next to the walks (200 rounds)	3.06	3.36	138	141	reverted

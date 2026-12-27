@@ -1,0 +1,148 @@
+namespace aoc.day7
+
+// Every instruction is a linear equation in the locations, and X only follows from several of them
+// at once. Working modulo a prime keeps the elimination exact without fractions.
+const PRIME: i64 = 2147483647
+
+fn inverse(n: i64) -> i64 {
+    let result: i64 = 1
+    let base = n
+    let power = PRIME - 2
+    while power > 0 {
+        if power % 2 == 1 { result = result * base % PRIME }
+        base = base * base % PRIME
+        power = power / 2
+    }
+    result
+}
+
+// An equation is the list of its columns that are not zero, in order: Vec<(column, factor)>.
+
+fn add(mut row: Vec<(u64, i64)>, column: u64, n: i64) { if n != 0 { row.push((column, (n + PRIME) % PRIME)) } }
+
+/// One equation per instruction: a column for each location (`name` is the last), then x and y.
+/// They come grouped by their first column.
+fn equations(rules: Vec<Vec<str>>, name: str) -> Vec<Vec<Vec<(u64, i64)>>> fails { std.Malformed, std.Overflow, std.NotFound } {
+    let columns = Map.new<str, u64>()
+    for words in rules {
+        for word in words {
+            let first = word.byte(0)
+            if first >= 'A' && first <= 'Z' && word != name && !columns.contains(word) {
+                columns.insert(word.clone(), columns.len())
+            }
+        }
+    }
+    let last = columns.len()
+    columns.insert(name.clone(), last)
+    let groups: Vec<Vec<Vec<(u64, i64)>>> = Vec.filled(last + 3, [])
+    for words in rules {
+        let row: Vec<(u64, i64)> = []
+        let subject = columns.get(words[0])?
+        // "X is at 1,2", "Y is -2,+8 from X" or "Z is between X and Y"
+        if words[2] == "between" {
+            add(mut row, subject, 2)
+            add(mut row, columns.get(words[3])?, -1)
+            add(mut row, columns.get(words[5])?, -1)
+        } else {
+            add(mut row, subject, 1)
+            if words[2] != "at" { add(mut row, columns.get(words[4])?, -1) }
+            let numbers = words[if words[2] == "at" { 3 } else { 2 }].split(",")
+            add(mut row, last + 1, std.num.parse_i64(numbers[0])?)
+            add(mut row, last + 2, std.num.parse_i64(numbers[1])?)
+        }
+        row.sort_by { a, b => a.0.cmp(b.0) }
+        groups[row[0].0].push(move row)
+    }
+    groups
+}
+
+/// The sum of two equations, scaled so that their first columns cancel out.
+fn eliminate(a: Vec<(u64, i64)>, b: Vec<(u64, i64)>) -> Vec<(u64, i64)> {
+    let sum: Vec<(u64, i64)> = []
+    let i: u64 = 1
+    let j: u64 = 1
+    while i < a.len() || j < b.len() {
+        let column = std.num.min(if i < a.len() { a[i].0 } else { std.u64.MAX }, if j < b.len() { b[j].0 } else { std.u64.MAX })
+        let n: i64 = 0
+        if i < a.len() && a[i].0 == column {
+            n = a[i].1 * b[0].1 % PRIME
+            i = i + 1
+        }
+        if j < b.len() && b[j].0 == column {
+            n = (n + (PRIME - a[0].1) * b[j].1) % PRIME
+            j = j + 1
+        }
+        if n != 0 { sum.push((column, n)) }
+    }
+    sum
+}
+
+fn parse(text: str) -> Vec<Vec<str>> { [line.split(" ") for line in text.trim().lines()] }
+
+fn locate(text: str, name: str) -> str fails { std.Malformed, std.Overflow, std.NotFound } { find(parse(text), name)? }
+
+fn find(rules: Vec<Vec<str>>, name: str) -> str fails { std.Malformed, std.Overflow, std.NotFound } {
+    let groups = equations(rules, name)?
+    let last = groups.len() - 3
+    for column in 0..last {
+        let rows = std.mem.take(mut groups[column])
+        if rows.is_empty() { continue }
+        let shortest: u64 = 0
+        for r in 1..rows.len() { if rows[r].len() < rows[shortest].len() { shortest = r } }
+        for r in 0..rows.len() {
+            if r == shortest { continue }
+            let row = eliminate(rows[r], rows[shortest])
+            if !row.is_empty() { groups[row[0].0].push(move row) }
+        }
+    }
+    // What is left only mentions `name`.
+    if groups[last].is_empty() { fail std.NotFound {} }
+    let unit = inverse(groups[last][0][0].1)
+    let spot: [i64; 2] = [0, 0]
+    for (column, n) in groups[last][0] {
+        if column > last { spot[column - last - 1] = signed(n * unit % PRIME) }
+    }
+    "${spot[0]},${spot[1]}"
+}
+
+fn signed(n: i64) -> i64 { if n > PRIME / 2 { n - PRIME } else { n } }
+
+pub fn part1(text: str) -> str fails { std.Malformed, std.Overflow, std.NotFound } { locate(text, "SHOVEL")? }
+
+// Part 2 has no worked example; the second test covers the deductions it adds.
+pub fn part2(text: str) -> str fails { std.Malformed, std.Overflow, std.NotFound } { locate(text, "X")? }
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow, std.NotFound } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        let rules = parse(text)
+        let shovel = find(rules, "SHOVEL")?
+        let treasure = find(rules, "X")?
+        std.sys.Stdio.write_out("Part 1: $shovel\nPart 2: $treasure\n")?
+    }
+}
+
+test "day7 part1 example" {
+    let text = r#"A is at 10606,13707
+B is +17,-161 from A
+C is -91,+60 from D
+E is at 10379,13888
+G is +0,-0 from H
+SHOVEL is between F and C
+F is at 9960,13817
+D is between E and B
+"#
+    assert part1(text)? == "10185,13797"
+    assert locate(text, "D")? == "10501,13717"
+}
+
+test "day7 backwards and circular" {
+    // The points of the puzzle's explanation of the three kinds of instruction.
+    let text = "Y is at 121,464\nY is -2,+8 from X\nZ is between X and Y\nZ is between Q and X\n"
+    assert part2(text)? == "123,456"
+    assert locate(text, "Z")? == "122,460"
+    assert locate(text, "Q")? == "121,464"
+    // X = (A + B) / 2, A = X - 4, B = (X + C) / 2 with C at 10,-6
+    let circular = "X is between A and B\nA is -4,+2 from X\nB is between X and C\nC is at 10,-6\n"
+    assert part2(circular)? == "2,-2"
+}

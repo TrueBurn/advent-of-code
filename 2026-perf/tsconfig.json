@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "target": "esnext",
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
+    "typeRoots": ["/usr/local/lib/node_modules/@types"],
+    "types": ["node"]
+  },
+  "include": ["day-*/*.ts"]
+}

@@ -1,0 +1,32 @@
+day	idea	ms before	ms after	lines before	lines after	kept or reverted
+10	bit-parallel pair table, common supersequence bound for 2-3 robots, shared lazy A*	4535.10	513.66	91	154	kept
+1	start: bytecode + python -I -S	55.60	42.95	10	10	kept
+2	start: bytecode + python -I -S	40.23	33.33	21	21	kept
+3	start: bytecode + python -I -S	211.40	169.27	26	26	kept
+4	start: bytecode + python -I -S	63.27	46.57	12	12	kept
+5	start: bytecode + python -I -S	129.81	124.15	30	30	kept
+6	start: bytecode + python -I -S	87.01	73.43	48	48	kept
+7	start: bytecode + python -I -S (slower by noise)	156.92	177.46	45	45	kept
+8	start: bytecode + python -I -S	32.56	31.15	24	24	kept
+11	start: bytecode + python -I -S	50.53	44.93	51	51	kept
+12	start: bytecode + python -I -S	607.85	470.84	75	75	kept
+10	start: bytecode + python -I -S	185.40	159.89	154	154	kept
+9	start: bytecode + python -I -S	956.36	847.11	132	132	kept
+9	bit sets for tile options over the whole grid; loop solver only on the tiles left over	1107.48	41.59	132	184	kept
+12	keep the routes per connection pattern, only add up steps per expansion; no re/heapq	443.31	140.33	75	107	kept
+12	same doors at level 0 and 1 (no self steps), skip the last door of a group	157.13	39.94	107	112	kept
+3	one big number for the map, shift + and + bit count per side vector	105.37	41.59	26	20	kept
+7	sparse integer elimination, fewest-used location first, shared by both parts; no re/Fraction	127.12	18.95	45	83	kept
+5	apply each button to all new numbers at once; no re	94.97	64.00	30	38	kept
+5	skip results above the limit and unchanged numbers	63.42	48.22	38	42	kept
+1	count with list.count instead of Counter	39.79	87.83	10	14	reverted
+8	split the text instead of re	32.18	16.29	24	23	kept
+11	go back from the target value by value (never finished, stopped by hand; no time measured)	44.93	n/a	51	42	reverted
+1	count in a plain dict, no Counter/prod imports	27.63	18.67	10	16	kept
+11	split instead of re, plain dict instead of Counter, no pairwise/math imports	74.76	43.50	51	48	kept
+6	two distance maps shared by both parts, only the needed coordinates	46.95	25.04	48	51	kept
+4	part 1: one bit per code, compare all codes at once	35.91	20.39	12	39	kept
+10	fewer dictionary lookups in the bound	135.17	126.06	154	154	kept
+10	turn the garbage collector off	128.47	126.15	154	156	reverted
+3	count half of part 2 in a second process	34.80	28.71	20	25	kept
+10	solve the largest region in a second process	181.99	152.21	154	159	kept

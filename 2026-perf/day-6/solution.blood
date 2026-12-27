@@ -1,0 +1,115 @@
+namespace aoc.day6
+
+const FAR: u64 = 1000000000
+
+/// The lights wired to each light, by ID.
+fn parse(text: str) -> Vec<Vec<u64>> fails { std.Malformed, std.Overflow } {
+    let wires: Vec<Vec<u64>> = []
+    for line in text.trim().lines() {
+        let sides = line.split("-")
+        let a = std.num.parse_u64(sides[0])?
+        for other in sides[1].split(",") {
+            let b = std.num.parse_u64(other)?
+            connect(mut wires, a, b)
+            connect(mut wires, b, a)
+        }
+    }
+    wires
+}
+
+fn connect(mut wires: Vec<Vec<u64>>, a: u64, b: u64) {
+    while wires.len() <= a { wires.push([]) }
+    if !wires[a].contains(b) { wires[a].push(b) }
+}
+
+fn distances(wires: Vec<Vec<u64>>, from: u64) -> Vec<u64> {
+    let dist = Vec.filled(wires.len(), FAR)
+    dist[from] = 0
+    let queue: Vec<u64> = [from]
+    let head: u64 = 0
+    while head < queue.len() {
+        let at = queue[head]
+        head = head + 1
+        for other in wires[at] {
+            if dist[other] == FAR {
+                dist[other] = dist[at] + 1
+                queue.push(other)
+            }
+        }
+    }
+    dist
+}
+
+/// The light IDs by row and column. Two adjacent corners give every light its place:
+/// the distances are x + y from one and (side - 1 - x) + y from the other.
+fn layout(text: str) -> Vec<Vec<u64>> fails { std.Malformed, std.Overflow, std.NotFound } {
+    let wires = parse(text)?
+    let corners = [id for id in 0..wires.len() if wires[id].len() == 2]
+    let from_a = distances(wires, corners[0])
+    let b = corners[1]
+    for corner in corners[2..4] {
+        if from_a[corner] < from_a[b] { b = corner }
+    }
+    let from_b = distances(wires, b)
+    let last = from_a[b]
+    let grid = Vec.filled(last + 1, Vec.filled(last + 1, 0u64))
+    for id in 0..wires.len() {
+        if wires[id].is_empty() { continue }
+        let da = from_a[id]
+        let y = (da + from_b[id] - last) / 2
+        grid[y][da - y] = id
+    }
+    grid
+}
+
+fn center(grid: Vec<Vec<u64>>) -> u64 { grid[grid.len() / 2][grid.len() / 2] }
+
+pub fn part1(text: str) -> u64 fails { std.Malformed, std.Overflow, std.NotFound } { center(layout(text)?) }
+
+/// Where `id` ends up once the grid is flipped and rotated to put lights 1, 2 and 3 at `goals`.
+fn place_in(grid: Vec<Vec<u64>>, goals: [(i64, i64)], id: u64) -> str fails { std.NotFound } {
+    let origin = spot(grid, 1)?
+    for turn in 0u64..8 {
+        // Offsets from light 1 under this orientation: maybe swap the axes, then maybe negate each.
+        let moved = [turned(spot(grid, light)?, origin, turn) for light in [2u64, 3, id]]
+        if goals[0].0 + moved[0].0 == goals[1].0 && goals[0].1 + moved[0].1 == goals[1].1 &&
+            goals[0].0 + moved[1].0 == goals[2].0 && goals[0].1 + moved[1].1 == goals[2].1 {
+            return "${goals[0].0 + moved[2].0},${goals[0].1 + moved[2].1}"
+        }
+    }
+    fail std.NotFound {}
+}
+
+fn spot(grid: Vec<Vec<u64>>, id: u64) -> (i64, i64) fails { std.NotFound } {
+    for y in 0..grid.len() {
+        for x in 0..grid.len() { if grid[y][x] == id { return (x.to_i64(), y.to_i64()) } }
+    }
+    fail std.NotFound {}
+}
+
+fn turned(spot: (i64, i64), origin: (i64, i64), turn: u64) -> (i64, i64) {
+    let dx = spot.0 - origin.0
+    let dy = spot.1 - origin.1
+    let a = if turn & 1 == 0 { dx } else { dy }
+    let b = if turn & 1 == 0 { dy } else { dx }
+    (if turn & 2 == 0 { a } else { -a }, if turn & 4 == 0 { b } else { -b })
+}
+
+fn place(text: str, goals: [(i64, i64)], id: u64) -> str fails { std.Malformed, std.Overflow, std.NotFound } {
+    place_in(layout(text)?, goals, id)?
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow, std.NotFound } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        let grid = layout(text)?
+        let spot = place_in(grid, [(47, 30), (29, 59), (56, 35)], 2026)?
+        std.sys.Stdio.write_out("Part 1: ${center(grid)}\nPart 2: $spot\n")?
+    }
+}
+
+test "day6 examples" {
+    let text = "7-8\n6-9,8\n1-4,6\n5-7,6,2\n9-2,4\n3-1\n8-3\n"
+    assert part1(text)? == 6
+    assert place(text, [(11, 20), (10, 22), (12, 20)], 7)? == "12,22"
+}

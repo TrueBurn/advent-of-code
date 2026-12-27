@@ -1,0 +1,78 @@
+namespace aoc.day3
+
+/// How many squares are upright, and how many there are in all.
+fn squares(map: str) -> (u64, u64) {
+    let lines = map.trim().lines()
+    let size = std.num.max(lines.len(), lines[0].len())
+    // The map with a border as wide as itself, so that no corner of a square falls outside.
+    let width = size * 2
+    let is_tree = Vec.filled(width * size * 3, false)
+    let trees: Vec<i64> = []
+    // Where a tree lands when the map is turned a quarter: (dr, dc) becomes (dc, -dr).
+    let turned: Vec<i64> = []
+    // The number of trees above each row.
+    let above: Vec<u64> = [0]
+    for r in 0..lines.len() {
+        for c in 0..lines[r].len() {
+            if lines[r].byte(c) != '#' { continue }
+            let at = (size + r) * width + size + c
+            is_tree[at] = true
+            trees.push(at.to_i64())
+            turned.push((c * width).to_i64() - r.to_i64())
+        }
+        above.push(trees.len())
+    }
+    let upright: u64 = 0
+    let total: u64 = 0
+    for a in 0..trees.len() {
+        let corner = trees[a] - turned[a]
+        // Trees further down than this one is from the left edge would put a corner off the map.
+        let last = above[std.num.min(trees[a].to_u64() / width + trees[a].to_u64() % width - size * 2 + 1, lines.len())]
+        for b in a + 1..last {
+            if !is_tree[(corner + turned[b]).to_u64()] { continue }
+            if is_tree[(trees[b] + turned[b] - turned[a]).to_u64()] {
+                total = total + 1
+                let step = (trees[b] - trees[a]).to_u64()
+                if step < size || step % width == 0 { upright = upright + 1 }
+            }
+        }
+    }
+    // Of a square's four edges, taken in turn, exactly two go forward in reading order.
+    (upright / 2, total / 2)
+}
+
+pub fn part1(map: str) -> u64 { squares(map).0 }
+
+pub fn part2(map: str) -> u64 { squares(map).1 }
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        let (upright, total) = squares(text)
+        std.sys.Stdio.write_out("Part 1: $upright\nPart 2: $total\n")?
+    }
+}
+
+test "day3 part1 examples" {
+    assert part1("#...#\n.....\n.....\n.....\n#...#") == 1
+    assert part1(".#..#\n.....\n.....\n.#..#\n.....") == 1
+    assert part1(".....\n.....\n.##..\n.##..\n.....") == 1
+    assert part1("#.###\n.##.#\n##.##\n.#.#.\n.##.#") == 1
+    assert part1("#..#\n.##.\n.##.\n#..#") == 2
+    assert part1("#...#\n.....\n..#.#\n.....\n#.#.#") == 2
+    assert part1("#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#") == 2
+    assert part1(".##..\n.##.#\n.....\n#.##.\n..##.") == 2
+    assert part1("#.#.#\n.....\n#.#.#\n.....\n#.#.#") == 5
+    assert part1("#####\n#####\n#####\n#####\n#####") == 30
+}
+
+test "day3 part2 examples" {
+    assert part2("#...#\n.....\n.....\n.....\n#...#") == 1
+    assert part2(".#...\n....#\n.....\n#....\n...#.") == 1
+    assert part2("..#..\n.....\n#...#\n.....\n..#..") == 1
+    assert part2("....#..\n.......\n#......\n.......\n......#\n.......\n..#....") == 1
+    assert part2("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#") == 6
+    assert part2("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..") == 6
+    assert part2("#.###\n.##.#\n##.##\n.#.#.\n.##.#") == 5
+    assert part2("#######\n#######\n#######\n#######\n#######\n#######\n#######") == 196
+}

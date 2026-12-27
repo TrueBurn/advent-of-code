@@ -28,7 +28,7 @@ To use the dashboard:
 
 ### 2026 Progress: 24/24 ⭐ (Complete!)
 
-An experiment: AI agents solved this year, one per language, to compare how fast each could do it and how fast the solutions run. The [2026 README](2026/README.md) has the results.
+An experiment: AI agents solved this year, one per language, to compare how fast each could do it and how fast the solutions run. The [2026 README](2026/README.md) has the results. A second round made the solutions 4 to 38 times as fast: see [2026-perf](2026-perf/README.md).
 
 | Day | Part 1 | Part 2 | Solutions |
 |-----|--------|--------|-----------|

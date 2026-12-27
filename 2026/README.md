@@ -4,15 +4,17 @@ How fast can an AI agent solve a whole Advent of Code, and how much does the lan
 
 Day 12 part 2 has no puzzle, so there are 23 parts.
 
-## Time and tokens to solve
+## How long the AI took to write the solutions
+
+Times in this table are minutes:seconds of agent work, not the run time of the programs.
 
 | | Python | C# | TypeScript | Rust | Blood | Spreadsheet |
 |---|---|---|---|---|---|---|
 | Parts solved | 23 | 23 | 23 | 23 | 23 | 21 |
 | Wrong answers | 0 | 0 | 0 | 0 | 0 | 0 |
-| Start to last accepted answer | 7:15 | 6:03 | 8:36 | 14:05 | 17:23 | 29:52 |
-| Whole run: model working | 5:23 | 5:02 | 6:04 | 5:37 | 6:30 | 14:55 |
-| Whole run: waiting for commands | 4:22 | 1:18 | 4:20 | 9:08 | 12:42 | 53:12 |
+| Start to last accepted answer (min:s) | 7:15 | 6:03 | 8:36 | 14:05 | 17:23 | 29:52 |
+| Whole run, model working (min:s) | 5:23 | 5:02 | 6:04 | 5:37 | 6:30 | 14:55 |
+| Whole run, waiting for commands (min:s) | 4:22 | 1:18 | 4:20 | 9:08 | 12:42 | 53:12 |
 | Output tokens | 39,258 | 42,274 | 45,977 | 46,523 | 65,832 | 109,285 |
 | New input tokens | 134,393 | 141,196 | 151,557 | 161,418 | 188,426 | 1,131,240 |
 | Input tokens read from cache | 1,748,274 | 1,252,854 | 1,809,158 | 1,702,163 | 3,122,444 | 4,480,439 |
@@ -21,23 +23,24 @@ Day 12 part 2 has no puzzle, so there are 23 parts.
 
 Read these with care:
 
+- **"Whole run" is longer than "start to last accepted answer"**, because it includes the agent's cleanup and final report.
 - **One run per language.** Small differences mean little: C# took 9:42 in its first run and 6:03 in its second.
 - **TypeScript and C# show their second run.** In the first runs (16:07 and 9:42) an empty `python -` command hung for 456 and 121 seconds. The second runs used new agents, empty folders and one extra instruction: not to run that command.
 - **Python and Blood went first**, so their time includes 57 and 11 seconds of waiting for Advent of Code's submission limit. Later agents were checked against the accepted answers.
 - **The spreadsheet agent stopped after 68 minutes.** Day 10 part 2 was not attempted. The day 12 formulas give the right example answer but ran out of memory (4 GB) on the real input.
 
-## Time to run
+## How long the finished programs take to run
 
-Total for all 12 days, taking the best of 10 runs per day, in Linux containers on the same PC. The PC was busy with other work, so the languages took turns and the best run counts.
+Total for all 12 days, taking the best of 20 runs per day, in Linux containers on the same PC. The PC was busy with other work, so the languages took turns and the best run counts. These are the first correct versions; [`../2026-perf`](../2026-perf/README.md) has the ones made for speed.
 
-| | Rust | Blood | TypeScript | C# | Python |
+| | Blood | Rust | TypeScript | C# | Python |
 |---|---|---|---|---|---|
-| All 12 days | 0.98 s | 1.11 s | 2.11 s | 2.35 s | 3.61 s |
-| Without day 10 | 0.15 s | 0.11 s | 1.74 s | 1.78 s | 1.75 s |
-| Extra time to compile all 12 days first | about 9 s | about 43 s | none | about 4 s | none |
+| All 12 days | 0.75 s | 0.77 s | 1.89 s | 2.07 s | 2.50 s |
+| Without day 10 | 0.06 s | 0.10 s | 1.50 s | 1.50 s | 1.41 s |
+| Extra time to compile all 12 days first | about 43 s | about 9 s | none | about 4 s | none |
 
 - **This compares the solutions, not only the languages.** Every agent chose its own algorithms, and day 10 alone decides much of the total.
-- **Start-up counts.** TypeScript and C# need about 0.07 s to start each program, which is close to half of their total.
+- **Start-up counts.** TypeScript and C# need 0.05 to 0.07 s to start each program, which is 30 to 45% of their total.
 
 The spreadsheets take minutes instead of seconds: LibreOffice needs about 4 min 43 s to calculate the 21 solved parts (one run each).
 

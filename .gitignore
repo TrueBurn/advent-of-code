@@ -173,3 +173,8 @@ CLAUDE.md
 !20*/day-0/*
 # These workbooks contain the input too
 2026/day-*/solution.xlsx
+# Compiled solutions
+2026*/day-*/out/
+2026*/day-*/solution
+2026*/day-*/solution.cjs
+2026*/day-*/tests
