@@ -409,10 +409,10 @@
                 let html = `
                     <div class="rank ${rank <= 3 ? 'rank-' + rank : ''}">${rank}</div>
                     <div class="member-info">
-                        <div class="member-name">${member.name || 'Anonymous'}</div>
+                        <div class="member-name">${esc(member.name || 'Anonymous')}</div>
                         <div class="member-stats">
                             <span class="stars">★${member.stars}</span>
-                            <span class="score">${member.local_score}pts</span>
+                            <span class="score">${esc(member.local_score)}pts</span>
                         </div>
                     </div>
                 `;
@@ -469,6 +469,11 @@
             });
 
             renderSummary(members, year, numDays);
+        }
+
+        // Leaderboard JSON is other people's data: escape it before it goes into innerHTML.
+        function esc(value) {
+            return String(value).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
         }
 
         function getDayStart(year, day) {
@@ -537,12 +542,12 @@
                 <div class="summary-card">
                     <div class="summary-label">Fastest P1</div>
                     <div class="summary-value" style="color:var(--p1)">${fmtTime(fastP1.t)}</div>
-                    <div class="summary-detail">${fastP1.n} · Day ${fastP1.d}</div>
+                    <div class="summary-detail">${esc(fastP1.n)} · Day ${esc(fastP1.d)}</div>
                 </div>
                 <div class="summary-card">
                     <div class="summary-label">Fastest P2</div>
                     <div class="summary-value" style="color:var(--p2)">${fmtTime(fastP2.t)}</div>
-                    <div class="summary-detail">${fastP2.n} · Day ${fastP2.d}</div>
+                    <div class="summary-detail">${esc(fastP2.n)} · Day ${esc(fastP2.d)}</div>
                 </div>
             `;
         }
