@@ -26,6 +26,25 @@ To use the dashboard:
 
 ## 🚀 Solutions
 
+### 2026 Progress: 24/24 ⭐ (Complete!)
+
+An experiment: AI agents solved this year, one per language, to compare how fast each could do it and how fast the solutions run. The [2026 README](2026/README.md) has the results.
+
+| Day | Part 1 | Part 2 | Solutions |
+|-----|--------|--------|-----------|
+| [![Day 1](https://img.shields.io/badge/Day%201-Dusty%20Shed-blue)](https://adventofcode.com/2026/day/1) | ⭐ | ⭐ | [Blood](2026/day-1/solution.blood) · [Rust](2026/day-1/solution.rs) · [TypeScript](2026/day-1/solution.ts) · [C#](2026/day-1/solution.cs) · [Python](2026/day-1/solution.py) · [Excel](2026/day-1/workbook.xlsx) |
+| [![Day 2](https://img.shields.io/badge/Day%202-Fulminating%20Farmland-blue)](https://adventofcode.com/2026/day/2) | ⭐ | ⭐ | [Blood](2026/day-2/solution.blood) · [Rust](2026/day-2/solution.rs) · [TypeScript](2026/day-2/solution.ts) · [C#](2026/day-2/solution.cs) · [Python](2026/day-2/solution.py) · [Excel](2026/day-2/workbook.xlsx) |
+| [![Day 3](https://img.shields.io/badge/Day%203-Foggy%20Forest-blue)](https://adventofcode.com/2026/day/3) | ⭐ | ⭐ | [Blood](2026/day-3/solution.blood) · [Rust](2026/day-3/solution.rs) · [TypeScript](2026/day-3/solution.ts) · [C#](2026/day-3/solution.cs) · [Python](2026/day-3/solution.py) · [Excel](2026/day-3/workbook.xlsx) |
+| [![Day 4](https://img.shields.io/badge/Day%204-Perilous%20Pier-blue)](https://adventofcode.com/2026/day/4) | ⭐ | ⭐ | [Blood](2026/day-4/solution.blood) · [Rust](2026/day-4/solution.rs) · [TypeScript](2026/day-4/solution.ts) · [C#](2026/day-4/solution.cs) · [Python](2026/day-4/solution.py) · [Excel](2026/day-4/workbook.xlsx) |
+| [![Day 5](https://img.shields.io/badge/Day%205-Rhythmic%20Factory-blue)](https://adventofcode.com/2026/day/5) | ⭐ | ⭐ | [Blood](2026/day-5/solution.blood) · [Rust](2026/day-5/solution.rs) · [TypeScript](2026/day-5/solution.ts) · [C#](2026/day-5/solution.cs) · [Python](2026/day-5/solution.py) · [Excel](2026/day-5/workbook.xlsx) |
+| [![Day 6](https://img.shields.io/badge/Day%206-Obscured%20Airfield-blue)](https://adventofcode.com/2026/day/6) | ⭐ | ⭐ | [Blood](2026/day-6/solution.blood) · [Rust](2026/day-6/solution.rs) · [TypeScript](2026/day-6/solution.ts) · [C#](2026/day-6/solution.cs) · [Python](2026/day-6/solution.py) · [Excel](2026/day-6/workbook.xlsx) |
+| [![Day 7](https://img.shields.io/badge/Day%207-Lava%20Flows-blue)](https://adventofcode.com/2026/day/7) | ⭐ | ⭐ | [Blood](2026/day-7/solution.blood) · [Rust](2026/day-7/solution.rs) · [TypeScript](2026/day-7/solution.ts) · [C#](2026/day-7/solution.cs) · [Python](2026/day-7/solution.py) · [Excel](2026/day-7/workbook.xlsx) |
+| [![Day 8](https://img.shields.io/badge/Day%208-Word%20Pass-blue)](https://adventofcode.com/2026/day/8) | ⭐ | ⭐ | [Blood](2026/day-8/solution.blood) · [Rust](2026/day-8/solution.rs) · [TypeScript](2026/day-8/solution.ts) · [C#](2026/day-8/solution.cs) · [Python](2026/day-8/solution.py) · [Excel](2026/day-8/workbook.xlsx) |
+| [![Day 9](https://img.shields.io/badge/Day%209-Peaceful%20Parlor-blue)](https://adventofcode.com/2026/day/9) | ⭐ | ⭐ | [Blood](2026/day-9/solution.blood) · [Rust](2026/day-9/solution.rs) · [TypeScript](2026/day-9/solution.ts) · [C#](2026/day-9/solution.cs) · [Python](2026/day-9/solution.py) · [Excel](2026/day-9/workbook.xlsx) |
+| [![Day 10](https://img.shields.io/badge/Day%2010-Icy%20Expanse-blue)](https://adventofcode.com/2026/day/10) | ⭐ | ⭐ | [Blood](2026/day-10/solution.blood) · [Rust](2026/day-10/solution.rs) · [TypeScript](2026/day-10/solution.ts) · [C#](2026/day-10/solution.cs) · [Python](2026/day-10/solution.py) · [Excel](2026/day-10/workbook.xlsx) (part 1 only in Excel) |
+| [![Day 11](https://img.shields.io/badge/Day%2011-Sprawling%20Warehouse-blue)](https://adventofcode.com/2026/day/11) | ⭐ | ⭐ | [Blood](2026/day-11/solution.blood) · [Rust](2026/day-11/solution.rs) · [TypeScript](2026/day-11/solution.ts) · [C#](2026/day-11/solution.cs) · [Python](2026/day-11/solution.py) · [Excel](2026/day-11/workbook.xlsx) |
+| [![Day 12](https://img.shields.io/badge/Day%2012-Unfathomable%20Workshop-blue)](https://adventofcode.com/2026/day/12) | ⭐ | 🎄 | [Blood](2026/day-12/solution.blood) · [Rust](2026/day-12/solution.rs) · [TypeScript](2026/day-12/solution.ts) · [C#](2026/day-12/solution.cs) · [Python](2026/day-12/solution.py) |
+
 ### 2025 Progress: 24/24 ⭐ (Complete!)
 
 | Day | Part 1 | Part 2 | Solution | Time (Part 1) | Time (Part 2) |
@@ -74,6 +93,7 @@ To use the dashboard:
 | [![Day 25](https://img.shields.io/badge/Day%2025-Code%20Chronicle-blue)](2024/day-25/question.md) | ⭐ | 🎄 | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-25/solution.py) |
 
 ### Previous Years
+- **2026**: ✅ Complete (24/24 ⭐)
 - **2025**: ✅ Complete (24/24 ⭐)
 - **2024**: ✅ Complete (50/50 ⭐)
 - 2023: Not Attempted
@@ -149,10 +169,14 @@ python solution.py
 
 Each day's solution is in its own directory with:
 - `solution.py` - Main solution implementation
-- `input.txt` - Puzzle input data
+- `input.txt` - Your puzzle input (not in this repository, see below)
 - `question.md` - Part 1 description
 - `question-2.md` - Part 2 description (when applicable)
 - `unit_tests.py` - Unit tests (for complex solutions)
+
+### Why There Are No Puzzle Inputs
+
+Advent of Code [asks people not to share their puzzle inputs](https://adventofcode.com/about), so they are not in this repository and Git ignores them. To run a solution, log in to Advent of Code, download your own input for that day and save it as `input.txt` in the day's folder.
 
 ## 📝 Code Standards
 

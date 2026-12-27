@@ -56,7 +56,7 @@ To compare the languages themselves, `benchmark/` runs four identical tasks in e
 
 ## Running
 
-Put your input in `day-N/input.txt`. Git ignores that file. Then, from `day-N`:
+Put your input in `day-N/input.txt`. Advent of Code [asks people not to share their inputs](https://adventofcode.com/about), so they are not in this repository and Git ignores them. Then, from `day-N`:
 
 | Language | Solve | Test |
 |---|---|---|
@@ -65,6 +65,6 @@ Put your input in `day-N/input.txt`. Git ignores that file. Then, from `day-N`:
 | TypeScript (Node 24) | `node solution.ts` | `node --test` |
 | Rust | `rustc --edition 2024 -O solution.rs && ./solution` | `rustc --edition 2024 --test -o tests solution.rs && ./tests` |
 | Blood 0.0.23 | `blood run solution.blood` | `blood test`, from this folder |
-| Spreadsheet | open `solution.xlsx` | none in this repository |
+| Spreadsheet | open `workbook.xlsx` | none in this repository |
 
-The spreadsheets are being replaced by versions without puzzle input.
+Open `day-N/workbook.xlsx`, paste your input into cell A1 of the `Input` sheet as plain text, and read the `Answer` sheet. All the solving is done by the formulas on the other sheets, about 634,000 in total. The workbooks were tested in LibreOffice 26.2, not in Excel or Google Sheets, and some take a minute to calculate. The formulas cover the size of the input they were made for, so a longer one needs them extended. There is no workbook for day 12.
