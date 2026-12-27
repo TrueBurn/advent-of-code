@@ -167,8 +167,9 @@ reports/
 CLAUDE.md
 .claude/
 
-# Advent of Code asks for puzzle inputs to stay out of public repos (day-0 is an empty template)
+# Advent of Code asks for puzzle texts and inputs to stay out of public repos (day-0 is a template)
 20*/day-*/input.txt
-!20*/day-0/input.txt
+20*/day-*/question*.md
+!20*/day-0/*
 # These workbooks contain the input too
 2026/day-*/solution.xlsx

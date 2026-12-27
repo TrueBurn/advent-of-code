@@ -49,48 +49,48 @@ An experiment: AI agents solved this year, one per language, to compare how fast
 
 | Day | Part 1 | Part 2 | Solution | Time (Part 1) | Time (Part 2) |
 |-----|--------|--------|----------|---------------|---------------|
-| [![Day 1](https://img.shields.io/badge/Day%201-Secret%20Entrance-blue)](2025/day-1/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-1/solution.py) | 01:19:48 | 01:31:07 |
-| [![Day 2](https://img.shields.io/badge/Day%202-Gift%20Shop-blue)](2025/day-2/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-2/solution.py) | 01:18:39 | 01:22:20 |
-| [![Day 3](https://img.shields.io/badge/Day%203-Lobby-blue)](2025/day-3/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-3/solution.py) | 01:27:38 | 01:30:13 |
-| [![Day 4](https://img.shields.io/badge/Day%204-Printing%20Department-blue)](2025/day-4/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-4/solution.py) | 00:06:24 | 00:08:15 |
-| [![Day 5](https://img.shields.io/badge/Day%205-Cafeteria-blue)](2025/day-5/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-5/solution.py) | 00:20:51 | 00:22:36 |
-| [![Day 6](https://img.shields.io/badge/Day%206-Trash%20Compactor-blue)](2025/day-6/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-6/solution.py) | 14:19:56 | 14:28:55 |
-| [![Day 7](https://img.shields.io/badge/Day%207-Laboratories-blue)](2025/day-7/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-7/solution.py) | 03:30:13 | 03:33:47 |
-| [![Day 8](https://img.shields.io/badge/Day%208-Playground-blue)](2025/day-8/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-8/solution.py) | 00:20:12 | 00:22:27 |
-| [![Day 9](https://img.shields.io/badge/Day%209-Movie%20Theater-blue)](2025/day-9/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-9/solution.py) | 01:25:15 | 01:42:47 |
-| [![Day 10](https://img.shields.io/badge/Day%2010-Factory-blue)](2025/day-10/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-10/solution.py) | 00:29:15 | 00:36:22 |
-| [![Day 11](https://img.shields.io/badge/Day%2011-Reactor-blue)](2025/day-11/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-11/solution.py) | 01:33:23 | 01:46:44 |
-| [![Day 12](https://img.shields.io/badge/Day%2012-Christmas%20Tree%20Farm-blue)](2025/day-12/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-12/solution.py) | 01:58:09 | 01:59:42 |
+| [![Day 1](https://img.shields.io/badge/Day%201-Secret%20Entrance-blue)](https://adventofcode.com/2025/day/1) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-1/solution.py) | 01:19:48 | 01:31:07 |
+| [![Day 2](https://img.shields.io/badge/Day%202-Gift%20Shop-blue)](https://adventofcode.com/2025/day/2) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-2/solution.py) | 01:18:39 | 01:22:20 |
+| [![Day 3](https://img.shields.io/badge/Day%203-Lobby-blue)](https://adventofcode.com/2025/day/3) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-3/solution.py) | 01:27:38 | 01:30:13 |
+| [![Day 4](https://img.shields.io/badge/Day%204-Printing%20Department-blue)](https://adventofcode.com/2025/day/4) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-4/solution.py) | 00:06:24 | 00:08:15 |
+| [![Day 5](https://img.shields.io/badge/Day%205-Cafeteria-blue)](https://adventofcode.com/2025/day/5) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-5/solution.py) | 00:20:51 | 00:22:36 |
+| [![Day 6](https://img.shields.io/badge/Day%206-Trash%20Compactor-blue)](https://adventofcode.com/2025/day/6) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-6/solution.py) | 14:19:56 | 14:28:55 |
+| [![Day 7](https://img.shields.io/badge/Day%207-Laboratories-blue)](https://adventofcode.com/2025/day/7) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-7/solution.py) | 03:30:13 | 03:33:47 |
+| [![Day 8](https://img.shields.io/badge/Day%208-Playground-blue)](https://adventofcode.com/2025/day/8) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-8/solution.py) | 00:20:12 | 00:22:27 |
+| [![Day 9](https://img.shields.io/badge/Day%209-Movie%20Theater-blue)](https://adventofcode.com/2025/day/9) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-9/solution.py) | 01:25:15 | 01:42:47 |
+| [![Day 10](https://img.shields.io/badge/Day%2010-Factory-blue)](https://adventofcode.com/2025/day/10) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-10/solution.py) | 00:29:15 | 00:36:22 |
+| [![Day 11](https://img.shields.io/badge/Day%2011-Reactor-blue)](https://adventofcode.com/2025/day/11) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-11/solution.py) | 01:33:23 | 01:46:44 |
+| [![Day 12](https://img.shields.io/badge/Day%2012-Christmas%20Tree%20Farm-blue)](https://adventofcode.com/2025/day/12) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2025/day-12/solution.py) | 01:58:09 | 01:59:42 |
 
 ### 2024 Progress: 50/50 ⭐ (Complete!)
 
 | Day | Part 1 | Part 2 | Solution |
 |-----|--------|--------|----------|
-| [![Day 1](https://img.shields.io/badge/Day%201-Historian%20Hysteria-blue)](2024/day-1/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-1/solution.py) |
-| [![Day 2](https://img.shields.io/badge/Day%202-Red--Nosed%20Reports-blue)](2024/day-2/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-2/solution.py) |
-| [![Day 3](https://img.shields.io/badge/Day%203-Mull%20It%20Over-blue)](2024/day-3/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-3/solution.py) |
-| [![Day 4](https://img.shields.io/badge/Day%204-Ceres%20Search-blue)](2024/day-4/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-4/solution.py) |
-| [![Day 5](https://img.shields.io/badge/Day%205-Print%20Queue-blue)](2024/day-5/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-5/solution.py) |
-| [![Day 6](https://img.shields.io/badge/Day%206-Guard%20Gallivant-blue)](2024/day-6/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-6/solution.py) |
-| [![Day 7](https://img.shields.io/badge/Day%207-Bridge%20Repair-blue)](2024/day-7/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-7/solution.py) |
-| [![Day 8](https://img.shields.io/badge/Day%208-Resonant%20Collinearity-blue)](2024/day-8/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-8/solution.py) |
-| [![Day 9](https://img.shields.io/badge/Day%209-Disk%20Fragmenter-blue)](2024/day-9/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-9/solution.py) |
-| [![Day 10](https://img.shields.io/badge/Day%2010-Hoof%20It-blue)](2024/day-10/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-10/solution.py) |
-| [![Day 11](https://img.shields.io/badge/Day%2011-Plutonian%20Pebbles-blue)](2024/day-11/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-11/solution.py) |
-| [![Day 12](https://img.shields.io/badge/Day%2012-Garden%20Groups-blue)](2024/day-12/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-12/solution.py) |
-| [![Day 13](https://img.shields.io/badge/Day%2013-Claw%20Contraption-blue)](2024/day-13/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-13/solution.py) |
-| [![Day 14](https://img.shields.io/badge/Day%2014-Christmas%20Tree-blue)](2024/day-14/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-14/solution.py) |
-| [![Day 15](https://img.shields.io/badge/Day%2015-Box%20Pusher-blue)](2024/day-15/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-15/solution.py) |
-| [![Day 16](https://img.shields.io/badge/Day%2016-Reindeer%20Maze-blue)](2024/day-16/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-16/solution.py) |
-| [![Day 17](https://img.shields.io/badge/Day%2017-Self--generating%20Program-blue)](2024/day-17/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-17/solution.py) |
-| [![Day 18](https://img.shields.io/badge/Day%2018-RAM%20Run-blue)](2024/day-18/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-18/solution.py) |
-| [![Day 19](https://img.shields.io/badge/Day%2019-Linen%20Layout-blue)](2024/day-19/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-19/solution.py) |
-| [![Day 20](https://img.shields.io/badge/Day%2020-Race%20Condition-blue)](2024/day-20/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-20/solution.py) |
-| [![Day 21](https://img.shields.io/badge/Day%2021-Step%20Counter-blue)](2024/day-21/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-21/solution.py) |
-| [![Day 22](https://img.shields.io/badge/Day%2022-Monkey%20Market-blue)](2024/day-22/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-22/solution.py) |
-| [![Day 23](https://img.shields.io/badge/Day%2023-LAN%20Party-blue)](2024/day-23/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-23/solution.py) |
-| [![Day 24](https://img.shields.io/badge/Day%2024-Crossed%20Wires-blue)](2024/day-24/question.md) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-24/solution.py) |
-| [![Day 25](https://img.shields.io/badge/Day%2025-Code%20Chronicle-blue)](2024/day-25/question.md) | ⭐ | 🎄 | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-25/solution.py) |
+| [![Day 1](https://img.shields.io/badge/Day%201-Historian%20Hysteria-blue)](https://adventofcode.com/2024/day/1) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-1/solution.py) |
+| [![Day 2](https://img.shields.io/badge/Day%202-Red--Nosed%20Reports-blue)](https://adventofcode.com/2024/day/2) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-2/solution.py) |
+| [![Day 3](https://img.shields.io/badge/Day%203-Mull%20It%20Over-blue)](https://adventofcode.com/2024/day/3) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-3/solution.py) |
+| [![Day 4](https://img.shields.io/badge/Day%204-Ceres%20Search-blue)](https://adventofcode.com/2024/day/4) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-4/solution.py) |
+| [![Day 5](https://img.shields.io/badge/Day%205-Print%20Queue-blue)](https://adventofcode.com/2024/day/5) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-5/solution.py) |
+| [![Day 6](https://img.shields.io/badge/Day%206-Guard%20Gallivant-blue)](https://adventofcode.com/2024/day/6) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-6/solution.py) |
+| [![Day 7](https://img.shields.io/badge/Day%207-Bridge%20Repair-blue)](https://adventofcode.com/2024/day/7) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-7/solution.py) |
+| [![Day 8](https://img.shields.io/badge/Day%208-Resonant%20Collinearity-blue)](https://adventofcode.com/2024/day/8) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-8/solution.py) |
+| [![Day 9](https://img.shields.io/badge/Day%209-Disk%20Fragmenter-blue)](https://adventofcode.com/2024/day/9) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-9/solution.py) |
+| [![Day 10](https://img.shields.io/badge/Day%2010-Hoof%20It-blue)](https://adventofcode.com/2024/day/10) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-10/solution.py) |
+| [![Day 11](https://img.shields.io/badge/Day%2011-Plutonian%20Pebbles-blue)](https://adventofcode.com/2024/day/11) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-11/solution.py) |
+| [![Day 12](https://img.shields.io/badge/Day%2012-Garden%20Groups-blue)](https://adventofcode.com/2024/day/12) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-12/solution.py) |
+| [![Day 13](https://img.shields.io/badge/Day%2013-Claw%20Contraption-blue)](https://adventofcode.com/2024/day/13) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-13/solution.py) |
+| [![Day 14](https://img.shields.io/badge/Day%2014-Christmas%20Tree-blue)](https://adventofcode.com/2024/day/14) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-14/solution.py) |
+| [![Day 15](https://img.shields.io/badge/Day%2015-Box%20Pusher-blue)](https://adventofcode.com/2024/day/15) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-15/solution.py) |
+| [![Day 16](https://img.shields.io/badge/Day%2016-Reindeer%20Maze-blue)](https://adventofcode.com/2024/day/16) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-16/solution.py) |
+| [![Day 17](https://img.shields.io/badge/Day%2017-Self--generating%20Program-blue)](https://adventofcode.com/2024/day/17) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-17/solution.py) |
+| [![Day 18](https://img.shields.io/badge/Day%2018-RAM%20Run-blue)](https://adventofcode.com/2024/day/18) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-18/solution.py) |
+| [![Day 19](https://img.shields.io/badge/Day%2019-Linen%20Layout-blue)](https://adventofcode.com/2024/day/19) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-19/solution.py) |
+| [![Day 20](https://img.shields.io/badge/Day%2020-Race%20Condition-blue)](https://adventofcode.com/2024/day/20) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-20/solution.py) |
+| [![Day 21](https://img.shields.io/badge/Day%2021-Step%20Counter-blue)](https://adventofcode.com/2024/day/21) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-21/solution.py) |
+| [![Day 22](https://img.shields.io/badge/Day%2022-Monkey%20Market-blue)](https://adventofcode.com/2024/day/22) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-22/solution.py) |
+| [![Day 23](https://img.shields.io/badge/Day%2023-LAN%20Party-blue)](https://adventofcode.com/2024/day/23) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-23/solution.py) |
+| [![Day 24](https://img.shields.io/badge/Day%2024-Crossed%20Wires-blue)](https://adventofcode.com/2024/day/24) | ⭐ | ⭐ | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-24/solution.py) |
+| [![Day 25](https://img.shields.io/badge/Day%2025-Code%20Chronicle-blue)](https://adventofcode.com/2024/day/25) | ⭐ | 🎄 | [![Python](https://img.shields.io/badge/Python-blue?logo=python&logoColor=white)](2024/day-25/solution.py) |
 
 ### Previous Years
 - **2026**: ✅ Complete (24/24 ⭐)
@@ -170,13 +170,12 @@ python solution.py
 Each day's solution is in its own directory with:
 - `solution.py` - Main solution implementation
 - `input.txt` - Your puzzle input (not in this repository, see below)
-- `question.md` - Part 1 description
-- `question-2.md` - Part 2 description (when applicable)
+- `question.md` and `question-2.md` - Puzzle texts (not in this repository, see below)
 - `unit_tests.py` - Unit tests (for complex solutions)
 
-### Why There Are No Puzzle Inputs
+### Why There Are No Puzzle Texts or Inputs
 
-Advent of Code [asks people not to share their puzzle inputs](https://adventofcode.com/about), so they are not in this repository and Git ignores them. To run a solution, log in to Advent of Code, download your own input for that day and save it as `input.txt` in the day's folder.
+Advent of Code [asks people not to include the puzzle texts or their inputs](https://adventofcode.com/about) in a public repository, so they are not here and Git ignores them. The day links above open the puzzles on adventofcode.com. To run a solution, log in there, download your own input for that day and save it as `input.txt` in the day's folder.
 
 ## 📝 Code Standards
 
