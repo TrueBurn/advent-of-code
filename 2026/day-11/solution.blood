@@ -1,0 +1,103 @@
+namespace aoc.day11
+
+const ITEM: i64 = 2026
+// Far more than all steps together can move the accumulator.
+const LIMIT: i64 = 1000000000000000000
+
+@derive(Copy) enum Condition { Always, Below(i64), Above(i64) }
+
+/// `acc = acc + x`, or `acc = x - acc` when `flips`.
+@derive(Copy) struct Step { flips: bool, x: i64, when: Condition }
+
+fn parse(text: str) -> Vec<Step> fails { std.Malformed, std.Overflow } {
+    let steps: Vec<Step> = []
+    for line in text.trim().lines() {
+        let words = line.split(" ")
+        let flips = words[3] == "-"
+        let x = std.num.parse_i64(if flips { words[2] } else { words[4] })?
+        let when = if words.len() == 5 { Condition.Always }
+            else if words[7] == "<" { Condition.Below(std.num.parse_i64(words[8])?) }
+            else { Condition.Above(std.num.parse_i64(words[8])?) }
+        steps.push(Step { flips, x, when })
+    }
+    steps
+}
+
+pub fn part1(text: str) -> i64 fails { std.Malformed, std.Overflow } {
+    let acc = ITEM
+    for step in parse(text)? {
+        let runs = match step.when { .Always => true, .Below(y) => acc < y, .Above(y) => acc > y }
+        if runs { acc = if step.flips { step.x - acc } else { acc + step.x } }
+    }
+    acc
+}
+
+/// `count` starting values lead to each accumulator value from `lo` to `hi`.
+@derive(Copy) struct Span { lo: i64, hi: i64, count: i64 }
+
+fn add(mut changes: Vec<(i64, i64)>, lo: i64, hi: i64, count: i64) {
+    if lo <= hi {
+        changes.push((lo, count))
+        changes.push((hi + 1, -count))
+    }
+}
+
+/// Runs a step on all spans at once. Overlaps are added up, so there are never many spans.
+fn advance(spans: Vec<Span>, step: Step) -> Vec<Span> {
+    let changes: Vec<(i64, i64)> = []
+    for s in spans {
+        let lo = match step.when { .Above(y) => std.num.max(s.lo, y + 1), _ => s.lo }
+        let hi = match step.when { .Below(y) => std.num.min(s.hi, y - 1), _ => s.hi }
+        match step.when {
+            .Always => {}
+            .Below(y) => add(mut changes, std.num.max(s.lo, y), s.hi, s.count),
+            .Above(y) => add(mut changes, s.lo, std.num.min(s.hi, y), s.count),
+        }
+        if step.flips { add(mut changes, step.x - hi, step.x - lo, s.count) }
+        else { add(mut changes, lo + step.x, hi + step.x, s.count) }
+    }
+    changes.sort_by { a, b => a.0.cmp(b.0) }
+    let after: Vec<Span> = []
+    let count: i64 = 0
+    for i in 0..changes.len() {
+        count = count + changes[i].1
+        if count > 0 && changes[i].0 < changes[i + 1].0 {
+            after.push(Span { lo: changes[i].0, hi: changes[i + 1].0 - 1, count })
+        }
+    }
+    after
+}
+
+pub fn part2(text: str) -> i64 fails { std.Malformed, std.Overflow } {
+    let spans: Vec<Span> = [Span { lo: -LIMIT, hi: LIMIT, count: 1 }]
+    for step in parse(text)? { spans = advance(spans, step) }
+    for s in spans {
+        if s.lo <= ITEM && ITEM <= s.hi { return s.count }
+    }
+    0
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)?}\nPart 2: ${part2(text)?}\n")?
+    }
+}
+
+test "day11 example" {
+    let text = r#"acc = acc + 48 if acc < 460
+acc = 1538 - acc
+acc = 2109 - acc if acc > 1055
+acc = acc + 513
+acc = acc + -8 if acc > 1554
+acc = 3937 - acc
+acc = 4773 - acc if acc > 2385
+acc = acc + 1 if acc > 2380
+acc = 4765 - acc if acc < 2382
+acc = acc + -1 if acc < 2384
+acc = 4769 - acc if acc < 2385
+acc = acc + -359
+"#
+    assert part1(text)? == 3545
+    assert part2(text)? == 40
+}

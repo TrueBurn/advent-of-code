@@ -1,0 +1,174 @@
+namespace aoc.day9
+
+// Each tile holds a bit for every shape it could still have: | 1, - 2, F 4, 7 8, L 16, J 32, and
+// 64 for an obstruction. Directions are 0 up, 1 right, 2 down and 3 left.
+const EVERY: u64 = 127
+const REACHES: [u64; 4] = [49, 22, 13, 42] // the shapes that connect in each direction
+
+struct Board { width: u64, options: Vec<u64> }
+
+/// The board with a border of obstructions, so every trace has four neighbors.
+fn parse(text: str) -> Board {
+    let lines = text.trim().lines()
+    let width = lines[0].len() + 2
+    let options = Vec.filled(width * (lines.len() + 2), 64u64)
+    for r in 0..lines.len() {
+        for c in 0..lines[r].len() {
+            options[(r + 1) * width + c + 1] = match lines[r].byte(c) {
+                '|' => 1, '-' => 2, 'F' => 4, '7' => 8, 'L' => 16, 'J' => 32, '.' => 63, _ => 64
+            }
+        }
+    }
+    Board { width, options }
+}
+
+fn Board.neighbor(board: Board, i: u64, d: u64) -> u64 {
+    match d { 0 => i - board.width, 1 => i + 1, 2 => i + board.width, _ => i - 1 }
+}
+
+fn Board.can(board: Board, i: u64, d: u64) -> bool { board.options[i] & REACHES[d] != 0 }
+
+fn Board.must(board: Board, i: u64, d: u64) -> bool { board.options[i] & (EVERY ^ REACHES[d]) == 0 }
+
+fn Board.traces(board: Board) -> Vec<u64> { [i for i in 0..board.options.len() if board.options[i] != 64] }
+
+/// Limits a tile to `keep` and queues its neighbors. False if no shape is left.
+fn limit(mut board: Board, mut todo: Vec<u64>, i: u64, keep: u64) -> bool {
+    let left = board.options[i] & keep
+    if left != board.options[i] {
+        board.options[i] = left
+        for d in 0u64..4 {
+            let j = board.neighbor(i, d)
+            if board.options[j] != 64 { todo.push(j) }
+        }
+    }
+    left != 0
+}
+
+/// Drops the options of queued tiles that disagree with a neighbor. False on a contradiction.
+fn settle(mut board: Board, mut todo: Vec<u64>) -> bool {
+    while !todo.is_empty() {
+        let i = todo.pop() ?? 0
+        let keep = EVERY
+        for d in 0u64..4 {
+            let j = board.neighbor(i, d)
+            let back = (d + 2) % 4
+            if !board.can(j, back) { keep = keep & (EVERY ^ REACHES[d]) }
+            else if board.must(j, back) { keep = keep & REACHES[d] }
+        }
+        if !limit(mut board, mut todo, i, keep) { return false }
+    }
+    true
+}
+
+fn root(mut parent: Vec<u64>, i: u64) -> u64 {
+    let at = i
+    while parent[at] != at {
+        parent[at] = parent[parent[at]]
+        at = parent[at]
+    }
+    at
+}
+
+/// Rules out connections between two tiles of one path, which would close a loop too early.
+/// False if a loop already leaves something out.
+fn keep_open(mut board: Board, mut todo: Vec<u64>) -> bool {
+    let traces = board.traces()
+    let parent = [i for i in 0..board.options.len()]
+    let joins: u64 = 0
+    let loops: u64 = 0
+    for i in traces {
+        for d in 1u64..3 {
+            if !board.must(i, d) { continue }
+            let a = root(mut parent, i)
+            let b = root(mut parent, board.neighbor(i, d))
+            if a == b { loops = loops + 1 } else {
+                joins = joins + 1
+                parent[a] = b
+            }
+        }
+    }
+    if loops > 0 { return loops == 1 && joins == traces.len() - 1 }
+    for i in traces {
+        for d in 1u64..3 {
+            let j = board.neighbor(i, d)
+            if !board.can(i, d) || board.must(i, d) || root(mut parent, i) != root(mut parent, j) { continue }
+            if !limit(mut board, mut todo, i, EVERY ^ REACHES[d]) { return false }
+            if !limit(mut board, mut todo, j, EVERY ^ REACHES[(d + 2) % 4]) { return false }
+        }
+    }
+    true
+}
+
+/// Completes the board into a single loop, guessing only where deduction gets stuck.
+fn solve(move board: Board, move todo: Vec<u64>) -> Option<Board> {
+    while !todo.is_empty() {
+        if !settle(mut board, mut todo) || !keep_open(mut board, mut todo) { return .None }
+    }
+    for i in 0..board.options.len() {
+        let options = board.options[i]
+        if options & (options - 1) == 0 { continue }
+        for s in 0u64..6 {
+            if options & (1u64 << s) == 0 { continue }
+            let guess = board.clone()
+            let next: Vec<u64> = []
+            let _ = limit(mut guess, mut next, i, 1u64 << s)
+            let solved = solve(move guess, move next)
+            if solved.is_some() { return solved }
+        }
+        return .None
+    }
+    .Some(board)
+}
+
+fn print_time(board: Board) -> u64 {
+    let total: u64 = 0
+    for i in 0..board.options.len() {
+        let base = match board.options[i] { 1 => 2, 2 => 3, 4 => 5, 8 => 7, 16 => 11, 32 => 13, _ => 0u64 }
+        // The border shifts rows and columns by one.
+        if base > 0 { total = total + base * (i / board.width + 1000 * (i % board.width - 1)) }
+    }
+    total
+}
+
+pub fn part1(text: str) -> u64 {
+    let board = parse(text)
+    let todo = board.traces()
+    assert settle(mut board, mut todo)
+    print_time(board)
+}
+
+pub fn part2(text: str) -> u64 {
+    let board = parse(text)
+    let todo = board.traces()
+    let .Some(solved) = solve(move board, move todo) else { return 0 }
+    print_time(solved)
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)}\n")?
+        std.sys.Stdio.write_out("Part 2: ${part2(text)}\n")?
+    }
+}
+
+test "day9 examples" {
+    assert part1("F-7\n|#|\nL-J") == 50104
+    let small = "...#..\n......\nF...F.\nL..7..\n......\n...#.."
+    assert part1(small) == 290521
+    assert part2(small) == 662985
+    let larger = r#"..........
+.|.F..|...
+..|....-..
+...L.F-..J
+L...#...-.
+.....-...|
+..7#L..|..
+|.........
+..||..-.-.
+..........
+"#
+    assert part1(larger) == 1853455
+    assert part2(larger) == 2663193
+}

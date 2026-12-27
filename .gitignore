@@ -166,3 +166,7 @@ reports/
 # Claude Code
 CLAUDE.md
 .claude/
+
+# Advent of Code asks for inputs to stay out of public repos (the workbooks contain them too)
+2026/day-*/input.txt
+2026/day-*/solution.xlsx

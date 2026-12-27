@@ -1,0 +1,61 @@
+namespace aoc.day3
+
+fn is_tree(rows: Vec<Vec<u8>>, r: i64, c: i64) -> bool {
+    r >= 0 && c >= 0 && r < rows.len().to_i64() && c < rows[0].len().to_i64() && rows[r.to_u64()][c.to_u64()] == '#'
+}
+
+fn squares(map: str, tilted: bool) -> u64 {
+    let rows = [std.bytes.of_str(line) for line in map.trim().lines()]
+    let trees: Vec<(i64, i64)> = []
+    for r in 0..rows.len() {
+        for c in 0..rows[r].len() {
+            if rows[r][c] == '#' { trees.push((r.to_i64(), c.to_i64())) }
+        }
+    }
+    let total: u64 = 0
+    for a in trees {
+        for b in trees {
+            let dr = b.0 - a.0
+            let dc = b.1 - a.1
+            // Of a square's four edges, taken in turn, exactly one points right and not up.
+            if dc <= 0 || dr < 0 || dr > 0 && !tilted { continue }
+            if is_tree(rows, a.0 + dc, a.1 - dr) && is_tree(rows, b.0 + dc, b.1 - dr) { total = total + 1 }
+        }
+    }
+    total
+}
+
+pub fn part1(map: str) -> u64 { squares(map, false) }
+
+pub fn part2(map: str) -> u64 { squares(map, true) }
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)}\nPart 2: ${part2(text)}\n")?
+    }
+}
+
+test "day3 part1 examples" {
+    assert part1("#...#\n.....\n.....\n.....\n#...#") == 1
+    assert part1(".#..#\n.....\n.....\n.#..#\n.....") == 1
+    assert part1(".....\n.....\n.##..\n.##..\n.....") == 1
+    assert part1("#.###\n.##.#\n##.##\n.#.#.\n.##.#") == 1
+    assert part1("#..#\n.##.\n.##.\n#..#") == 2
+    assert part1("#...#\n.....\n..#.#\n.....\n#.#.#") == 2
+    assert part1("#...#..\n.......\n..#...#\n.......\n#...#..\n.......\n..#...#") == 2
+    assert part1(".##..\n.##.#\n.....\n#.##.\n..##.") == 2
+    assert part1("#.#.#\n.....\n#.#.#\n.....\n#.#.#") == 5
+    assert part1("#####\n#####\n#####\n#####\n#####") == 30
+}
+
+test "day3 part2 examples" {
+    assert part2("#...#\n.....\n.....\n.....\n#...#") == 1
+    assert part2(".#...\n....#\n.....\n#....\n...#.") == 1
+    assert part2("..#..\n.....\n#...#\n.....\n..#..") == 1
+    assert part2("....#..\n.......\n#......\n.......\n......#\n.......\n..#....") == 1
+    assert part2("#..#..#\n.......\n.......\n#..#..#\n.......\n.......\n#..#..#") == 6
+    assert part2("..#....\n....#..\n.#....#\n...#...\n#....#.\n..#....\n....#..") == 6
+    assert part2("#.###\n.##.#\n##.##\n.#.#.\n.##.#") == 5
+    assert part2("#######\n#######\n#######\n#######\n#######\n#######\n#######") == 196
+}

@@ -1,0 +1,84 @@
+namespace aoc.day5
+
+enum Button { Append(str), Times(u64), Over(u64), Swap { from: str, to: str }, Oct, Bksp }
+
+fn parse(text: str) -> Vec<Button> fails { std.Malformed, std.Overflow } {
+    let buttons: Vec<Button> = []
+    for word in text.trim().split(" ") {
+        let label = word[1..word.len() - 1].clone()
+        let arrow = label.split("->")
+        buttons.push(
+            if label == "oct" { Button.Oct }
+            else if label == "bksp" { Button.Bksp }
+            else if label.starts_with("*") { Button.Times(std.num.parse_u64(label[1..label.len()])?) }
+            else if label.starts_with("/") { Button.Over(std.num.parse_u64(label[1..label.len()])?) }
+            else if arrow.len() == 2 { Button.Swap { from: arrow[0].clone(), to: arrow[1].clone() } }
+            else { Button.Append(label) }
+        )
+    }
+    buttons
+}
+
+fn octal(n: u64) -> u64 {
+    if n < 8 { n } else { octal(n / 8) * 10 + n % 8 }
+}
+
+fn press(button: Button, shown: u64) -> u64 fails { std.Malformed, std.Overflow } {
+    match button {
+        .Append(digits) => std.num.parse_u64("$shown$digits")?,
+        .Times(n) => shown * n,
+        .Over(n) => shown / n,
+        .Swap { from, to } => std.num.parse_u64("$shown".replace(from, to))?,
+        .Oct => octal(shown),
+        .Bksp => shown / 10,
+    }
+}
+
+/// The sum of every number reachable in `presses` presses when a result above `limit` does nothing.
+fn reachable(text: str, presses: u64, limit: u64) -> u64 fails { std.Malformed, std.Overflow } {
+    let buttons = parse(text)?
+    let seen = Set.new<u64>()
+    seen.insert(0)
+    let frontier: Vec<u64> = [0]
+    let total: u64 = 0
+    let left = presses
+    while left > 0 && !frontier.is_empty() {
+        left = left - 1
+        let next: Vec<u64> = []
+        for shown in frontier {
+            for button in buttons {
+                let n = press(button, shown)?
+                if n <= limit && seen.insert(n) {
+                    total = total + n
+                    next.push(n)
+                }
+            }
+        }
+        frontier = next
+    }
+    total
+}
+
+pub fn part1(text: str) -> u64 fails { std.Malformed, std.Overflow } { reachable(text, 3, std.u64.MAX)? }
+
+pub fn part2(text: str) -> u64 fails { std.Malformed, std.Overflow } { reachable(text, std.u64.MAX, 9999)? }
+
+pub fn main() fails { std.sys.IoError, std.Malformed, std.Overflow } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)?}\nPart 2: ${part2(text)?}\n")?
+    }
+}
+
+test "day5 examples" {
+    assert part2("[9] [*9] [/2] [1->9] [oct] [bksp]")? == 35332647
+    assert part1("[9] [*9] [/2] [1->9] [oct] [bksp]")? == 4268
+}
+
+test "day5 buttons" {
+    assert press(Button.Swap { from: "1", to: "8" }, 101)? == 808
+    assert press(Button.Swap { from: "0", to: "8" }, 0)? == 8
+    assert press(Button.Oct, 123)? == 173
+    assert press(Button.Oct, 173)? == 255
+    assert press(Button.Over(7), 118)? == 16
+}

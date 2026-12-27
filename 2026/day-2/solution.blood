@@ -1,0 +1,56 @@
+namespace aoc.day2
+
+fn color_index(c: u8) -> u64 {
+    match c { 'r' => 0, 'o' => 1, 'y' => 2, 'g' => 3, 'b' => 4, _ => 5 }
+}
+
+pub fn part1(program: str) -> u64 {
+    let at: u64 = 0
+    let total: u64 = 0
+    for c in std.bytes.of_str(program.trim()) {
+        let next = color_index(c)
+        // 1..=6: the same color again is a full cycle away.
+        total = total + (next + 5 - at) % 6 + 1
+        at = next
+    }
+    total
+}
+
+pub fn part2(program: str) -> u64 {
+    let left: Vec<u64> = [0, 0, 0, 0, 0, 0]
+    for c in std.bytes.of_str(program.trim()) {
+        let color = color_index(c)
+        left[color] = left[color] + 1
+    }
+    let at: u64 = 0
+    let total: u64 = 0
+    for _ in 0..program.trim().len() {
+        let distance: u64 = 6
+        while left[(at + distance) % 6] == 0 { distance = distance - 1 }
+        at = (at + distance) % 6
+        left[at] = left[at] - 1
+        total = total + distance
+    }
+    total
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)}\nPart 2: ${part2(text)}\n")?
+    }
+}
+
+test "day2 part1 examples" {
+    assert part1("obbvb") == 16
+    assert part1("roygbv") == 11
+    assert part1("vbgyor") == 30
+    assert part1("vvvvvv") == 35
+}
+
+test "day2 part2 examples" {
+    assert part2("rybryb\n") == 32
+    assert part2("vrvbvg") == 33
+    assert part2("groovyyoyo") == 55
+    assert part2("roygbvroygbvroygbv") == 103
+}

@@ -1,0 +1,207 @@
+namespace aoc.day12
+
+const FAR: u64 = 1000000000000000000
+
+struct Room { name: u8, plan: Vec<Vec<u8>>, walls: Vec<Vec<u8>> }
+
+fn grid(block: str) -> Vec<Vec<u8>> { [std.bytes.of_str(line) for line in block.lines()] }
+
+fn parse(text: str) -> Vec<Room> {
+    let rooms: Vec<Room> = []
+    for chunk in text.trim().split("Room \"") {
+        if chunk.is_empty() { continue }
+        let blocks = chunk.trim().split("\n\n")
+        rooms.push(Room { name: chunk.byte(0), plan: grid(blocks[1]), walls: grid(blocks[2]) })
+    }
+    rooms
+}
+
+// A room's doors are 0 up, 1 right, 2 down and 3 left, each in the middle of its wall.
+// `Doors` holds the steps between every two doors of one room: from * 4 + to.
+struct Doors { steps: Vec<u64> }
+
+/// The cell next to `at` through side `d` of a size x size grid, unless that leaves the grid.
+fn beside(at: u64, d: u64, size: u64) -> Option<u64> {
+    let row = at / size
+    let col = at % size
+    if d == 0 && row > 0 { return .Some(at - size) }
+    if d == 1 && col < size - 1 { return .Some(at + 1) }
+    if d == 2 && row < size - 1 { return .Some(at + size) }
+    if d == 3 && col > 0 { return .Some(at - 1) }
+    .None
+}
+
+fn middle(side: u64, size: u64) -> u64 { edge(side, size / 2, size) }
+
+/// The cell `offset` along a side of the grid.
+fn edge(side: u64, offset: u64, size: u64) -> u64 {
+    match side { 0 => offset, 1 => offset * size + size - 1, 2 => (size - 1) * size + offset, _ => offset * size }
+}
+
+fn mundane(room: Room) -> Doors {
+    let size = room.walls.len()
+    let steps: Vec<u64> = []
+    for from in 0u64..4 {
+        let dist = Vec.filled(size * size, FAR)
+        dist[middle(from, size)] = 0
+        let queue: Vec<u64> = [middle(from, size)]
+        let head: u64 = 0
+        while head < queue.len() {
+            let at = queue[head]
+            head = head + 1
+            for d in 0u64..4 {
+                if beside(at, d, size) is .Some(next) {
+                    if room.walls[next / size][next % size] == '.' && dist[next] == FAR {
+                        dist[next] = dist[at] + 1
+                        queue.push(next)
+                    }
+                }
+            }
+        }
+        for to in 0u64..4 { steps.push(dist[middle(to, size)]) }
+    }
+    Doors { steps }
+}
+
+/// Steps from one door (cell * 4 + side) to every door of the rooms in `plan`.
+fn spread(plan: Vec<u64>, size: u64, doors: Vec<Doors>, start: u64) -> Vec<u64> {
+    let dist = Vec.filled(plan.len() * 4, FAR)
+    dist[start] = 0
+    let queue: Vec<u64> = [start]
+    let head: u64 = 0
+    while head < queue.len() {
+        let at = queue[head]
+        head = head + 1
+        let cell = at / 4
+        let side = at % 4
+        for to in 0u64..4 {
+            let far = dist[at] + doors[plan[cell]].steps[side * 4 + to]
+            if far < dist[cell * 4 + to] {
+                dist[cell * 4 + to] = far
+                queue.push(cell * 4 + to)
+            }
+        }
+        if beside(cell, side, size) is .Some(next) {
+            let door = next * 4 + (side + 2) % 4
+            if dist[at] + 1 < dist[door] {
+                dist[door] = dist[at] + 1
+                queue.push(door)
+            }
+        }
+    }
+    dist
+}
+
+/// A room built from smaller rooms has many openings on each side, but in these schematics only
+/// the middle ones lead anywhere, so it again acts as a room with four doors. This traps if not.
+fn recursive(plan: Vec<u64>, size: u64, doors: Vec<Doors>) -> Doors {
+    let steps: Vec<u64> = []
+    for from in 0u64..4 {
+        for offset in 0..size {
+            let start = edge(from, offset, size) * 4 + from
+            let dist = spread(plan, size, doors, start)
+            for to in 0u64..4 {
+                if offset == size / 2 {
+                    steps.push(dist[middle(to, size) * 4 + to])
+                } else {
+                    for other in 0..size {
+                        let exit = edge(to, other, size) * 4 + to
+                        assert exit == start || dist[exit] == FAR
+                    }
+                }
+            }
+        }
+    }
+    Doors { steps }
+}
+
+fn fewest(text: str, expansions: u64) -> u64 {
+    let rooms = parse(text)
+    let size = rooms[0].plan.len()
+    let index = Vec.filled(256, 0u64)
+    for i in 0..rooms.len() { index[rooms[i].name.to_u64()] = i }
+    let plans: Vec<Vec<u64>> = []
+    for room in rooms {
+        let plan: Vec<u64> = []
+        for row in room.plan { for name in row { plan.push(index[name.to_u64()]) } }
+        plans.push(move plan)
+    }
+    let doors = [mundane(room) for room in rooms]
+    for _ in 0..expansions + 1 {
+        doors = [recursive(plan, size, doors) for plan in plans]
+    }
+    doors[index['T']].steps[3 * 4 + 1]
+}
+
+pub fn part1(text: str) -> u64 { fewest(text, 8) }
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let text = std.sys.Fs.read_text("input.txt")?
+        std.sys.Stdio.write_out("Part 1: ${part1(text)}\n")?
+    }
+}
+
+test "day12 part1 example" {
+    let text = r#"Room "T":
+
+92tt9
+2929t
+TTt2T
+ttt29
+99t9t
+
+##.##
+##..#
+..#..
+#...#
+##.##
+
+
+Room "t":
+
+t9tt9
+9t2tt
+t9t9t
+tt22t
+9tt29
+
+##.##
+##..#
+..#..
+#..##
+##.##
+
+
+Room "9":
+
+92229
+ttt9t
+t2ttt
+t9t29
+9tt9t
+
+##.##
+###.#
+..#..
+#.###
+##.##
+
+
+Room "2":
+
+92299
+222t2
+222t2
+9t222
+29229
+
+##.##
+#..##
+..#..
+##..#
+##.##
+"#
+    assert fewest(text, 0) == 40
+    assert fewest(text, 8) == 19472200
+}
